@@ -1,0 +1,94 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Settings } from "@/lib/defaults";
+import { getSettings, prettyPhone } from "@/lib/settings";
+import { SERVICES, type Service } from "@/content/services";
+import type { Post } from "@/lib/posts";
+import { fmt } from "@/lib/time";
+import { crumbs as crumbSchema } from "@/lib/seo";
+import { CopyPhone, QuickForm } from "./client";
+import { Phone, WhatsApp } from "./icons";
+
+export function JsonLd({ data }: { data: object[] }) {
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replace(/</g, "\\u003c") }} />;
+}
+export const waLink = (s: Settings, about = "") => `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(about ? `Hello, I would like to know more about ${about}.` : "Hello, I would like to book a counselling session.")}`;
+export const serviceImage = (s: Settings, slug: string) => s.serviceImages[slug] || `/images/${SERVICES.find((x) => x.slug === slug)?.image ?? "clinic"}.webp`;
+export const coverOf = (cover: string) => (cover ? (cover.startsWith("/") ? cover : `/images/${cover}.webp`) : "/images/clinic.webp");
+
+export function Crumbs({ items }: { items: [string, string][] }) {
+  const all: [string, string][] = [["Home", "/"], ...items];
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol className="crumbs">{all.map(([n, h], i) => <li key={h}>{i < all.length - 1 ? <Link href={h} className="link">{n}</Link> : <span aria-current="page">{n}</span>}</li>)}</ol>
+      <JsonLd data={[crumbSchema(all)]} />
+    </nav>
+  );
+}
+
+export function Actions({ s, about = "", service = "", light = false }: { s: Settings; about?: string; service?: string; light?: boolean }) {
+  return (
+    <div className="btns">
+      <Link href={service ? `/book?service=${service}` : "/book"} className={`btn${light ? " light" : ""}`}>Book a session</Link>
+      <a href={waLink(s, about)} className="btn wa" target="_blank" rel="noopener"><WhatsApp />WhatsApp</a>
+      <a href={`tel:${s.phone}`} className="btn ghost"><Phone />Call now</a>
+    </div>
+  );
+}
+
+export function Tiles({ s, base = (x: Service) => `/services/${x.slug}`, extra }: { s: Settings; base?: (x: Service) => string; extra?: React.ReactNode }) {
+  return (
+    <div className="tiles">
+      {SERVICES.map((x) => (
+        <Link key={x.slug} href={base(x)} className="tile rise">
+          <Image src={serviceImage(s, x.slug)} alt="" width={640} height={640} sizes="(max-width: 640px) 50vw, (max-width: 1000px) 33vw, 320px" />
+          <span>{x.tile}</span>
+        </Link>
+      ))}
+      {extra}
+    </div>
+  );
+}
+
+export function Faq({ items, title = "Questions people ask" }: { items: { q: string; a: string }[]; title?: string }) {
+  return (
+    <div className="two">
+      <h2>{title}</h2>
+      <div className="faq">{items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  );
+}
+
+export function PostCards({ posts }: { posts: Post[] }) {
+  return (
+    <div className="posts">
+      {posts.map((p) => (
+        <Link key={p.slug} href={`/${p.type}/${p.slug}`} className="post-card">
+          <div className="pic"><Image src={coverOf(p.cover)} alt="" width={720} height={480} sizes="(max-width: 700px) 100vw, 400px" /></div>
+          <h3>{p.title}</h3>
+          <p className="soft small">{p.published_at && fmt(p.published_at, { day: "numeric", month: "long", year: "numeric" })}</p>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/** The closing call to action that ends every public page. */
+export async function Banner({ full = false, title = "You can start with one call.", text, service = "", city = "" }: { full?: boolean; title?: string; text?: string; service?: string; city?: string }) {
+  const s = await getSettings();
+  const about = SERVICES.find((x) => x.slug === service)?.name ?? "";
+  return (
+    <section className={`banner${full ? " full" : ""}`} data-zone="closing banner">
+      {full && <Image src={s.clinicImage || "/images/clinic.webp"} alt={s.clinicImage ? "Surbhi Manocha's counselling clinic in Meerut" : ""} fill sizes="100vw" />}
+      <div className="wrap banner-grid">
+        <div>
+          <h2>{title}</h2>
+          <p>{text ?? "Call, send a WhatsApp message, or leave your number and we will call you. No referral needed."}</p>
+          <Actions s={s} about={about} service={service} light />
+          <p style={{ marginBottom: 0 }}><CopyPhone number={s.phone}>{prettyPhone(s.phone)}</CopyPhone></p>
+        </div>
+        <QuickForm services={SERVICES.map((x) => [x.slug, x.name])} service={service} city={city} />
+      </div>
+    </section>
+  );
+}
