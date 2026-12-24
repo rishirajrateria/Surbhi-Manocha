@@ -42,13 +42,13 @@ export default async function Home() {
     <>
       <JsonLd data={[siteSchema(), clinicSchema(s), personSchema(s), faqSchema(FAQS)]} />
       <section className="hero" data-zone="hero">
-        <div className="hero-text">
+        <div className="hero-text" data-liquid="16">
           <h1><small>Surbhi Manocha</small>Licensed Psychologist in Meerut</h1>
           <p className="lede">Counselling, therapy and psychological assessment for children, teenagers, adults, couples and families.</p>
           <Actions s={s} />
         </div>
         <div className="hero-pic">
-          <Image src={s.heroImage || "/images/individual.webp"} alt={s.heroImage ? "Surbhi Manocha, psychologist in Meerut" : ""} fill priority sizes="(max-width: 860px) 100vw, 50vw" />
+          <Image src={s.heroImage || "/images/clinic.webp"} alt={s.heroImage ? "Surbhi Manocha, psychologist in Meerut" : ""} fill priority sizes="(max-width: 860px) 100vw, 50vw" />
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Nav, CopyPhone } from "@/components/client";
 import { Phone, WhatsApp } from "@/components/icons";
+import { Liquid } from "@/components/liquid";
 import { Tracker } from "@/components/track";
 import { waLink } from "@/components/ui";
 import { SERVICES } from "@/content/services";
@@ -11,9 +12,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const near = [["meerut", "Meerut"], ["ghaziabad", "Ghaziabad"], ["noida", "Noida"], ["hapur", "Hapur"], ["muzaffarnagar", "Muzaffarnagar"], ["baghpat", "Baghpat"], ["saharanpur", "Saharanpur"], ["moradabad", "Moradabad"], ["lucknow", "Lucknow"]];
   return (
     <>
+      <div className="sky" aria-hidden="true" />
       <a href="#main" className="skip">Skip to content</a>
       <header className="header">
-        <div className="wrap" style={{ position: "relative" }}>
+        <div className="wrap" style={{ position: "relative" }} data-liquid="9">
           <Link href="/" className="brand">Surbhi Manocha<span>Psychologist, Meerut</span></Link>
           <Nav />
         </div>
@@ -61,8 +63,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           </p>
         </div>
       </footer>
-      <a href={`tel:${s.phone}`} className="stick call" data-at="sticky button"><Phone />Call</a>
-      <a href={waLink(s)} className="stick wa" target="_blank" rel="noopener" data-at="sticky button"><WhatsApp />WhatsApp</a>
+      <a href={`tel:${s.phone}`} className="stick call" data-liquid="4" data-at="sticky button"><Phone />Call</a>
+      <a href={waLink(s)} className="stick wa" data-liquid="4" target="_blank" rel="noopener" data-at="sticky button"><WhatsApp />WhatsApp</a>
+      <Liquid />
       <Tracker phones={[s.phone, s.phone2].filter(Boolean)} />
     </>
   );

@@ -79,7 +79,7 @@ export async function Banner({ full = false, title = "You can start with one cal
   const about = SERVICES.find((x) => x.slug === service)?.name ?? "";
   return (
     <section className={`banner${full ? " full" : ""}`} data-zone="closing banner">
-      {full && <Image src={s.clinicImage || "/images/clinic.webp"} alt={s.clinicImage ? "Surbhi Manocha's counselling clinic in Meerut" : ""} fill sizes="100vw" />}
+      {full && <Image src={s.clinicImage || "/images/individual.webp"} alt={s.clinicImage ? "Surbhi Manocha's counselling clinic in Meerut" : ""} fill sizes="100vw" />}
       <div className="wrap banner-grid">
         <div>
           <h2>{title}</h2>
