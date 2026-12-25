@@ -111,6 +111,16 @@ export const getDistrict = (s: string) => byDistrict.get(s);
 export const getPlace = (s: string): District | Town | undefined => byDistrict.get(s) ?? byTown.get(s);
 export const townsOf = (d: string) => TOWN_LIST.filter((t) => t.district === d);
 
+/** The areas Surbhi asked to focus on, in her order. */
+export const FOCUS_AREAS = [
+  "meerut", "meerut-cantt", "modipuram", "sardhana", "mawana", "modinagar", "hapur", "khatauli", "muzaffarnagar", "baghpat",
+  "baraut", "ghaziabad", "noida", "greater-noida", "saharanpur", "shamli", "bulandshahr", "bijnor", "amroha", "moradabad",
+].map((slug) => {
+  const p = slug === "meerut" ? { name: "Meerut" } : getPlace(slug);
+  if (!p) throw new Error(`No page for ${slug}`);
+  return { slug, name: p.name };
+});
+
 export function nearest(p: { slug: string; lat: number; lon: number }, n = 4) {
   return DISTRICTS.filter((d) => d.slug !== p.slug)
     .map((d) => ({ d, x: (d.lat - p.lat) ** 2 + (d.lon - p.lon) ** 2 }))

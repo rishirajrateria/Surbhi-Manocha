@@ -4,7 +4,7 @@ Website, booking calendar and admin panel. Next.js, TypeScript and Postgres.
 
 | Address | What it is |
 |---|---|
-| `/` | Public site: 11 services, 75 districts and 24 towns of Uttar Pradesh, blog, news, Hindi page |
+| `/` | Public site: 11 services, 75 districts and 25 towns of Uttar Pradesh, blog, news, Hindi page |
 | `/book` | Booking calendar |
 | `/admin` | Dashboard, leads, calendar, posts, photos, settings |
 

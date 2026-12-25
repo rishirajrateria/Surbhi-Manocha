@@ -36,6 +36,13 @@ P: You can speak to us in ordinary Hindi over an ordinary phone call. If our fee
 Q: Do I need a smartphone or a laptop? | No. A normal voice call is enough to work on most concerns.
 Q: My child is always fighting at school in Loni. Should I be strict? | Find out first what is happening before the fights. Bullying, hunger, lack of sleep and difficulty in learning are common reasons.
 
+# meerut-cantt | Meerut Cantt | meerut | 29.01,77.70 | Sadar Bazaar, Lalkurti, Mall Road, Abu Lane, Kanker Khera
+P: Meerut Cantt is another city inside the city: broad shaded roads, bungalows behind hedges, regimental gates, and then the crush of Sadar Bazaar a few minutes away. Army families, shopkeepers and old civilian households share the same schools and parks.
+P: Service life asks a lot of the people around the uniform. A spouse runs the house alone through a field posting, a child joins a fourth school in eight years, and someone home on leave finds that everyone has learned to manage without them. Retirement brings its own silence.
+P: The clinic on Western Kutchery Road is a short drive from Sadar and Lalkurti. If a transfer order arrives midway, you keep the same psychologist and simply move to video.
+Q: Is there a psychologist near Meerut Cantt for army families? | Yes. Surbhi Manocha's clinic is close by in Begambagh. It is a private practice, separate from any military hospital, and you do not need a referral to book.
+Q: Our child is unsettled after another posting. What helps? | Keep a few routines exactly the same, let them stay in touch with old friends, and allow them to dislike the move. If sleep, eating or school are still upset after some weeks, bring them in for a conversation.
+
 # modipuram | Modipuram | meerut | 29.07,77.71 | Pallavpuram, Ansal Town, Rohta Road bypass, Daurala, University Road
 P: Modipuram is Meerut's northern doorstep, with an agricultural university, private universities, hospitals and new townships along the Roorkee Road and the bypass. It has a young crowd by day and quiet lanes by night.
 P: University students here come from many districts, and the first year is often the hardest: a new room, new food, no one who knows you. Young families in Pallavpuram and Ansal Town have other worries, such as home loans, small children and in-laws in another town.
@@ -92,8 +99,8 @@ P: If you came to Garh to immerse a parent's ashes and went home to a silence yo
 Q: When should I seek help for grief? | Whenever you want company in it. Seek it soon if you cannot eat, sleep or work, or if you wish not to be alive.
 Q: How do I reach the Meerut clinic from Garhmukteshwar? | By road through Hapur or Kithore. Phone sessions are a good alternative on mela days, when roads are blocked.
 
-# baraut | Baraut | baghpat | 29.10,77.26 | Baoli, Binauli, Chhaprauli, Kisanpur Baral, Loyan
-P: Baraut is larger and busier than Baghpat, its own district headquarters, and feels like it. The Jat colleges, the grain market and the sports grounds have sent out officers, wrestlers, shooters and teachers for generations.
+# baraut | Baraut (Badaut) | baghpat | 29.10,77.26 | Baoli, Binauli, Chhaprauli, Kisanpur Baral, Loyan
+P: Baraut, which many people write as Badaut, is larger and busier than Baghpat, its own district headquarters, and feels like it. The Jat colleges, the grain market and the sports grounds have sent out officers, wrestlers, shooters and teachers for generations.
 P: Discipline is admired in Baraut, and it does achieve a lot. It can also mean that a tired student, an injured player or an unhappy wife hears only "be strong". We respect strength, and help you add rest, honesty and help to the list.
 P: Meerut is reachable by road through Binauli or the Baghpat road. For regular sessions, most working people would find online easier.
 Q: My son has been injured and cannot compete. He does not leave his room. What can I do? | Do not rush him to the next goal. Sit with him, listen, and arrange a session. Losing a sport is a real loss, and low mood after injury is common.
@@ -183,7 +190,7 @@ export const MEERUT = {
     { t: "Meerut Cantonment", d: "Defence families. Online sessions carry on when you are posted out." },
     { t: "Partapur, Delhi Road & Brahmpuri", d: "Industry, trade and commuters, with quick access by rapid rail and Delhi Road." },
     { t: "Kanker Khera & Rohta Road", d: "Army and working families on the western side of the railway line." },
-    { t: "Mawana, Sardhana, Hastinapur", d: "Towns of the district with their own pages, linked below." },
+    { t: "Mawana, Sardhana, Hastinapur", d: "Towns of the district with their own pages." },
   ],
   faqs: [
     { q: "Where is Surbhi Manocha's clinic in Meerut?", a: "First Floor, 310, Western Kutchery Road, next to Bombay Paint House, Chobey Compound, Begambagh, Meerut. Please book before you come." },

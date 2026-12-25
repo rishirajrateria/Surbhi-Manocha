@@ -122,7 +122,7 @@ async function TownPage({ t }: { t: Town }) {
           <div className="prose-lines">{t.paras.slice(1).map((p) => <p key={p}>{p}</p>)}</div>
           <dl className="facts">
             <div><dt>District</dt><dd><Link className="link" href={`/uttar-pradesh/${parent.slug}`}>{parent.name}</Link></dd></div>
-            <div><dt>From Meerut</dt><dd>About {t.km} km in a straight line</dd></div>
+            <div><dt>From Meerut</dt><dd>{inMeerut && t.km <= 5 ? "In the city, close to the clinic" : `About ${t.km} km in a straight line`}</dd></div>
             <div><dt>Also covers</dt><dd>{t.areas.join(", ")}</dd></div>
           </dl>
         </div>

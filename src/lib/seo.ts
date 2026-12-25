@@ -1,3 +1,4 @@
+import { FOCUS_AREAS } from "@/content/places/parse";
 import type { Metadata } from "next";
 import type { Settings } from "./defaults";
 import { abs, NAME, SITE_URL } from "./site";
@@ -41,7 +42,7 @@ export function clinicSchema(s: Settings) {
     ...(lat && lon ? { geo: { "@type": "GeoCoordinates", latitude: Number(lat), longitude: Number(lon) } } : {}),
     hasMap: s.mapUrl || undefined,
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: s.days.map((d) => DAY[d]), opens: s.open, closes: s.close }],
-    areaServed: [{ "@type": "City", name: "Meerut" }, UP],
+    areaServed: [...FOCUS_AREAS.map((a) => ({ "@type": "City", name: a.name.replace(/ \(.*/, "") })), UP],
     founder: { "@id": personId },
     employee: { "@id": personId },
     availableLanguage: ["Hindi", "English"],

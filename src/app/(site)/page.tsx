@@ -6,7 +6,7 @@ import { clinicSchema, faqSchema, meta, personSchema, siteSchema } from "@/lib/s
 import { getSettings } from "@/lib/settings";
 import { getPosts } from "@/lib/posts";
 import { getGallery, mediaUrl } from "@/lib/media";
-import { DISTRICTS } from "@/content/places/parse";
+import { FOCUS_AREAS } from "@/content/places/parse";
 
 export const revalidate = 3600;
 export const metadata = meta({
@@ -98,8 +98,7 @@ export default async function Home() {
           </div>
           <div>
             <ul className="chips">
-              <li><Link href="/uttar-pradesh/meerut">Meerut</Link></li>
-              {DISTRICTS.filter((d) => d.near).map((d) => <li key={d.slug}><Link href={`/uttar-pradesh/${d.slug}`}>{d.name}</Link></li>)}
+              {FOCUS_AREAS.map((d) => <li key={d.slug}><Link href={`/uttar-pradesh/${d.slug}`}>{d.name}</Link></li>)}
             </ul>
             <p style={{ marginTop: 20 }}><Link href="/uttar-pradesh" className="link">Find your district</Link></p>
           </div>

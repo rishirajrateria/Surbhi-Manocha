@@ -25,7 +25,7 @@ export const SERVICES: Service[] = [
     group: "Counselling",
     remote: "full",
     title: "Individual Counselling & Therapy in Meerut",
-    description: "One-to-one therapy in Meerut for anxiety, depression, OCD, trauma, burnout and grief. Meet psychologist Surbhi Manocha at the clinic or online.",
+    description: "One-to-one therapy and CBT in Meerut for anxiety, depression, OCD, trauma and burnout. Meet psychologist Surbhi Manocha at the clinic or online.",
     lede: "One hour that belongs only to you. Talk through what has been weighing on you with someone trained to listen, and leave with something you can use before the next session.",
     helps: [
       { t: "Anxiety, panic and overthinking", d: "Constant worry, a racing mind at night, physical symptoms that keep coming back with normal test reports." },
@@ -38,6 +38,7 @@ export const SERVICES: Service[] = [
     process: ["A first conversation about what is happening and what you want to change.", "A plan you agree on together, with a rough idea of how many sessions it may take.", "Regular sessions with small, practical steps in between.", "Reviews along the way, so you stop when you are ready and not before."],
     meerut: "The Western Kutchery Road clinic is within easy reach of Shastri Nagar, Ganga Nagar, Saket, Civil Lines, the Cantonment and Modipuram. Meerut is a city where people know each other, so privacy is a fair concern. Sessions are by appointment, and you can choose online sessions if you would rather not be seen visiting.",
     faqs: [
+      { q: "Do you offer CBT in Meerut?", a: "Yes. Cognitive Behavioural Therapy (CBT) looks at how thoughts, feelings and actions feed each other, and gives you exercises to change the pattern. It is often used for anxiety, low mood, OCD and phobias." },
       { q: "How many therapy sessions will I need?", a: "It depends on the concern. Some people feel clearer in a handful of sessions, while long-standing difficulties take longer. You will talk about this after the first session, and it is reviewed as you go." },
       { q: "Is what I say kept confidential?", a: "Yes. What you share stays private. The exception, as with any responsible professional, is a serious risk of harm to you or someone else, or a legal requirement. This is explained at the start." },
       { q: "Will I be given medicines?", a: "No. Psychologists do not prescribe. If medication might help, you will be told so and advised to see a psychiatrist, and therapy can continue alongside." },
@@ -142,7 +143,7 @@ export const SERVICES: Service[] = [
     group: "Counselling",
     remote: "full",
     title: "Child Counselling & Child Psychologist in Meerut",
-    description: "Child psychologist in Meerut for tantrums, anxiety, school refusal, learning and attention concerns. Play and activity based sessions with Surbhi Manocha.",
+    description: "Child psychologist in Meerut for tantrums, anxiety, school refusal and attention concerns. Play therapy and PCIT with Surbhi Manocha.",
     lede: "Children rarely say \"I am anxious\". They get stomach aches on school mornings, throw things, or go quiet. We work out what the behaviour is saying, using play, art and activity.",
     helps: [
       { t: "Big feelings", d: "Anger, tantrums, sadness, frustration and separation anxiety." },
@@ -154,6 +155,7 @@ export const SERVICES: Service[] = [
     process: ["A detailed conversation with parents about history, routine and what worries you.", "Sessions with your child through play, drawing and activity.", "Clear guidance for you to use at home, because you are there every day.", "With your consent, coordination with the school."],
     meerut: "Surbhi trained in child guidance and counselling at NIPCCD, an institute under the Ministry of Women and Child Development. Often the first nudge is a class teacher's remark at a parent-teacher meeting. If a school has flagged something, bring the notebooks and report card along. They tell us a lot.",
     faqs: [
+      { q: "What are play therapy and PCIT?", a: "In play therapy, a child shows through toys, drawing and stories what they cannot yet say. Parent-Child Interaction Therapy (PCIT) works with you and your child together: you are coached, live, in ways to respond that calm behaviour and build closeness." },
       { q: "At what age can a child see a counsellor?", a: "From about three years. With very young children most of the work happens through play and through the parents." },
       { q: "Should I tell my child where we are going?", a: "Yes, simply and honestly. Something like: \"We are meeting someone who helps children with big feelings. You can play and talk there.\" Avoid calling it a doctor's visit or a punishment." },
       { q: "How do I know if it is a phase?", a: "Look at how long it has lasted, how strong it is, and whether it gets in the way at home, school or with friends. If two of those worry you for more than a few weeks, a consultation is sensible." },
@@ -267,6 +269,7 @@ export const SERVICES: Service[] = [
     process: ["We ask why the test is needed, and tell you if it is not.", "A quiet, unhurried testing session in person.", "Scoring and interpretation against standard norms.", "A feedback meeting where a number becomes an explanation."],
     meerut: "Testing takes place at the Meerut clinic in a quiet room, in the morning where possible, when children are freshest. A good night's sleep and a proper breakfast do more for an accurate result than any preparation. Please do not practise test questions.",
     faqs: [
+      { q: "Which IQ tests do you use?", a: "Standardised tools such as MISIC (Malin's Intelligence Scale for Indian Children), WISC-IV (Wechsler Intelligence Scale for Children) and SFBT (Seguin Form Board Test). The choice depends on age, language and the reason for testing." },
       { q: "How should my child prepare for an IQ test?", a: "By sleeping and eating well. Practising spoils the result. Tell your child they will do puzzles and answer questions, and that no one is expected to get everything right." },
       { q: "Can an IQ score change?", a: "Scores can shift, especially in young children, and can be affected by illness, anxiety or language. That is why the report describes strengths and needs, not only a number." },
       { q: "Are free online IQ tests reliable?", a: "No. They are not standardised or supervised, and should never be used for school or medical decisions." },
