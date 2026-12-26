@@ -116,7 +116,7 @@ export function DayBars({ data, name }: { data: { d: string; label: string; n: n
           return (
             <g key={x.d} onMouseEnter={() => setOn(i)}>
               <rect className="hit" x={L + step * i} y={T} width={step} height={H - T - B} />
-              {x.n > 0 && <path className="bar" fill="var(--plum)" d={`M${x0} ${y(0)}V${y(x.n) + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${y(0)}Z`} />}
+              {x.n > 0 && <path className="bar" fill="var(--sage)" d={`M${x0} ${y(0)}V${y(x.n) + r}q0 ${-r} ${r} ${-r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${y(0)}Z`} />}
               {i === peak && x.n > 0 && on === null && <text x={cx(i)} y={y(x.n) - 7} textAnchor="middle" style={{ fill: "var(--ink)" }}>{x.n}</text>}
               {i % every === 0 && data.length - i > every / 2 && <text x={cx(i)} y={H - 8} textAnchor="middle">{x.label}</text>}
             </g>

@@ -15,7 +15,7 @@ async function send(to: string, subject: string, rows: [string, string][], intro
     .map(([k, v]) => `<tr><td style="padding:8px 16px 8px 0;color:#6a5c70;vertical-align:top">${esc(k)}</td><td style="padding:8px 0"><strong>${esc(v)}</strong></td></tr>`)
     .join("");
   const html = `<div style="font:16px/1.5 system-ui,sans-serif;color:#2a1c2e;max-width:560px"><p>${esc(intro)}</p><table style="border-collapse:collapse">${table}</table>${
-    link ? `<p style="margin-top:24px"><a href="${link.href}" style="background:#4b2a55;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">${esc(link.label)}</a></p>` : ""
+    link ? `<p style="margin-top:24px"><a href="${link.href}" style="background:#41625a;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none">${esc(link.label)}</a></p>` : ""
   }</div>`;
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",

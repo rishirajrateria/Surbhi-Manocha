@@ -2,8 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Actions, Banner, Faq, JsonLd, PostCards, Tiles } from "@/components/ui";
 import { Gallery } from "@/components/client";
-import { Dusk } from "@/components/dusk";
-import { UpMap } from "@/components/up-map";
 import { clinicSchema, faqSchema, meta, personSchema, siteSchema } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { getPosts } from "@/lib/posts";
@@ -32,7 +30,7 @@ const AGES = [
   ["Adults", ["Anxiety, depression and OCD", "Work stress and burnout", "Marriage and parenting", "Grief and big changes"]],
   ["Older adults", ["Life after retirement", "Loneliness", "Loss of a partner or friends", "Illness, sleep and mood"]],
 ] as const;
-const FALLBACK = ["clinic", "family", "personality", "individual", "neuro", "health"];
+const FALLBACK = ["family", "teen", "health", "couple", "career", "child"];
 
 export default async function Home() {
   const [s, posts, gallery] = await Promise.all([getSettings(), getPosts("blog"), getGallery()]);
@@ -44,20 +42,18 @@ export default async function Home() {
     <>
       <JsonLd data={[siteSchema(), clinicSchema(s), personSchema(s), faqSchema(FAQS)]} />
       <section className="hero" data-zone="hero">
-        <Dusk />
-        <div className="hero-grid">
-          <div className="hero-text">
-            <h1><small>Surbhi Manocha</small>Licensed Psychologist in Meerut</h1>
-            <p className="lede">Counselling, therapy and psychological assessment for children, teenagers, adults, couples and families.</p>
-            <Actions s={s} light />
-          </div>
-          <div className="hero-pic">
-            <Image src={s.heroImage || "/images/clinic.webp"} alt={s.heroImage ? "Surbhi Manocha, psychologist in Meerut" : ""} fill priority sizes="(max-width: 860px) 100vw, 45vw" />
-          </div>
+        <div className="hero-text">
+          <h1><small>Surbhi Manocha</small>Licensed Psychologist in Meerut</h1>
+          <p className="lede">Counselling, therapy and psychological assessment for children, teenagers, adults, couples and families.</p>
+          <Actions s={s} />
         </div>
-        <div className="marquee" role="region" aria-label="Qualifications and recognition" style={{ "--dur": `${wins.length * 9}s` } as React.CSSProperties}>
-          <div className="marquee-track">{list()}{list(true)}</div>
+        <div className="hero-pic">
+          <div><Image src={s.heroImage || "/images/clinic.webp"} alt={s.heroImage ? "Surbhi Manocha, psychologist in Meerut" : ""} fill priority sizes="(max-width: 860px) 100vw, 45vw" /></div>
         </div>
+      </section>
+
+      <section className="marquee" aria-label="Qualifications and recognition" style={{ "--dur": `${wins.length * 11}s` } as React.CSSProperties}>
+        <div className="marquee-track">{list()}{list(true)}</div>
       </section>
 
       <section className="section" data-zone="service tiles">
@@ -76,14 +72,14 @@ export default async function Home() {
         </Gallery>
       </section>
 
-      <section className="section">
+      <section className="section tint">
         <div className="wrap">
           <div className="head"><h2>Support at every age</h2></div>
-          <div className="life">{AGES.map(([t, l]) => <div key={t} className="rise"><i aria-hidden="true" /><h3>{t}</h3><ul>{l.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>
+          <div className="ages">{AGES.map(([a, l]) => <div key={a}><h3>{a}</h3><ul>{l.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
+      <section className="section">
         <div className="wrap">
           <div className="head"><h2>How it works</h2></div>
           <ol className="path">
@@ -94,17 +90,18 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="night" data-zone="areas">
-        <div className="wrap">
+      <section className="section tint" data-zone="areas">
+        <div className="wrap two">
           <div>
             <h2>In Meerut, and across Uttar Pradesh</h2>
-            <p>The clinic is on Western Kutchery Road. Online sessions reach all 75 districts.</p>
+            <p className="soft" style={{ marginTop: 16 }}>The clinic is on Western Kutchery Road. Online sessions reach all 75 districts.</p>
+          </div>
+          <div>
             <ul className="chips">
               {FOCUS_AREAS.map((d) => <li key={d.slug}><Link href={`/uttar-pradesh/${d.slug}`}>{d.name}</Link></li>)}
             </ul>
-            <p><Link href="/uttar-pradesh" className="link">Find your district</Link></p>
+            <p style={{ marginTop: 20 }}><Link href="/uttar-pradesh" className="link">Find your district</Link></p>
           </div>
-          <UpMap />
         </div>
       </section>
 

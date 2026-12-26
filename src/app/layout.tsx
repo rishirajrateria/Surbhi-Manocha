@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     verification: { google: s.googleVerification || undefined, other: s.bingVerification ? { "msvalidate.01": s.bingVerification } : undefined },
   };
 }
-export const viewport: Viewport = { themeColor: "#4b2a55", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#41625a", width: "device-width", initialScale: 1 };
 
 export default function Root({ children }: { children: React.ReactNode }) {
   return (

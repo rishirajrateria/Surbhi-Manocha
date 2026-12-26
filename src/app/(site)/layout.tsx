@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Nav, CopyPhone } from "@/components/client";
 import { Phone, WhatsApp } from "@/components/icons";
+import { Daylight } from "@/components/daylight";
 import { Liquid } from "@/components/liquid";
 import { Tracker } from "@/components/track";
 import { waLink } from "@/components/ui";
@@ -12,7 +13,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const near = [["meerut", "Meerut"], ["ghaziabad", "Ghaziabad"], ["noida", "Noida"], ["hapur", "Hapur"], ["muzaffarnagar", "Muzaffarnagar"], ["baghpat", "Baghpat"], ["saharanpur", "Saharanpur"], ["moradabad", "Moradabad"], ["lucknow", "Lucknow"]];
   return (
     <>
-      <div className="sky" aria-hidden="true" />
+      <Daylight />
       <a href="#main" className="skip">Skip to content</a>
       <header className="header">
         <div className="wrap" style={{ position: "relative" }} data-liquid="9">
