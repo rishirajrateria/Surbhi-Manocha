@@ -73,18 +73,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section tint" data-zone="areas">
-        <div className="wrap two">
-          <div>
-            <h2>In Meerut, and across Uttar Pradesh</h2>
-            <p className="soft" style={{ marginTop: 16 }}>The clinic is on Western Kutchery Road. Online sessions reach all 75 districts.</p>
-          </div>
-          <div>
-            <ul className="chips">
-              {FOCUS_AREAS.map((d) => <li key={d.slug}><Link href={`/uttar-pradesh/${d.slug}`}>{d.name}</Link></li>)}
-            </ul>
-            <p style={{ marginTop: 20 }}><Link href="/uttar-pradesh" className="link">Find your district</Link></p>
-          </div>
+      <section className="section tint slim" data-zone="areas">
+        <div className="wrap">
+          <div className="head"><h2>In Meerut, and across Uttar Pradesh</h2><Link href="/uttar-pradesh" className="link">Online in all 75 districts</Link></div>
+          <ul className="chips">
+            {FOCUS_AREAS.map((d) => <li key={d.slug}><Link href={`/uttar-pradesh/${d.slug}`}>{d.name}</Link></li>)}
+          </ul>
         </div>
       </section>
 
