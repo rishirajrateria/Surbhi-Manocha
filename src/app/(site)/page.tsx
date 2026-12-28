@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Actions, Banner, Faq, JsonLd, PostCards, serviceImage, Tiles } from "@/components/ui";
+import { Actions, Banner, Faq, JsonLd, serviceImage, Tiles } from "@/components/ui";
 import { Sentence } from "@/components/sentence";
 import { Thread } from "@/components/thread";
 import { SERVICES } from "@/content/services";
 import { clinicSchema, faqSchema, meta, personSchema, siteSchema } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
-import { getPosts } from "@/lib/posts";
 import { FOCUS_AREAS } from "@/content/places/parse";
 
 export const revalidate = 3600;
@@ -27,7 +26,7 @@ const FAQS = [
 ];
 
 export default async function Home() {
-  const [s, posts] = await Promise.all([getSettings(), getPosts("blog")]);
+  const s = await getSettings();
   const wins = s.achievements.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]);
   const list = (hidden = false) => (
     <ul aria-hidden={hidden || undefined}>{wins.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}</ul>
@@ -82,15 +81,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section" data-zone="blog">
-        <div className="wrap">
-          <div className="head"><h2>Worth reading</h2><Link href="/blog" className="link">All articles</Link></div>
-          <PostCards posts={posts.slice(0, 3)} />
-        </div>
-      </section>
-
-      <section className="section tight" style={{ paddingTop: 0 }}><div className="wrap"><Faq items={FAQS} /></div></section>
       <Banner full title="Come as you are. We will take it from there." text="The clinic is in Begambagh, Meerut. Call, send a WhatsApp message, or leave your number and we will call you." />
+      <section className="section tight" data-zone="faq"><div className="wrap"><Faq items={FAQS} /></div></section>
     </>
   );
 }
