@@ -56,7 +56,7 @@ export default async function Home() {
       <section className="section" data-zone="service tiles">
         <div className="wrap">
           <div className="head"><h2>What can we help with?</h2><Link href="/services" className="link">All services</Link></div>
-          <Tiles s={s} extra={<Link href="/book?service=not-sure" className="tile plain rise"><span>Not sure? Start here</span></Link>} />
+          <Tiles s={s} unsure />
         </div>
       </section>
 

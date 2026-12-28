@@ -13,7 +13,7 @@ export function JsonLd({ data }: { data: object[] }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": data }).replace(/</g, "\\u003c") }} />;
 }
 export const waLink = (s: Settings, about = "") => `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(about ? `Hello, I would like to know more about ${about}.` : "Hello, I would like to book a counselling session.")}`;
-export const serviceImage = (s: Settings, slug: string) => s.serviceImages[slug] || `/images/${SERVICES.find((x) => x.slug === slug)?.image ?? "clinic"}.webp`;
+export const serviceImage = (s: Settings, slug: string) => s.serviceImages[slug] || `/images/scenes/${SERVICES.find((x) => x.slug === slug)?.image ?? "individual"}.svg`;
 export const coverOf = (cover: string) => (cover ? (cover.startsWith("/") ? cover : `/images/${cover}.webp`) : "/images/clinic.webp");
 
 export function Crumbs({ items }: { items: [string, string][] }) {
@@ -36,7 +36,7 @@ export function Actions({ s, about = "", service = "", light = false }: { s: Set
   );
 }
 
-export function Tiles({ s, base = (x: Service) => `/services/${x.slug}`, extra }: { s: Settings; base?: (x: Service) => string; extra?: React.ReactNode }) {
+export function Tiles({ s, base = (x: Service) => `/services/${x.slug}`, unsure }: { s: Settings; base?: (x: Service) => string; unsure?: boolean }) {
   return (
     <div className="tiles">
       {SERVICES.map((x) => (
@@ -45,7 +45,12 @@ export function Tiles({ s, base = (x: Service) => `/services/${x.slug}`, extra }
           <span>{x.tile}</span>
         </Link>
       ))}
-      {extra}
+      {unsure && (
+        <Link href="/book?service=not-sure" className="tile rise">
+          <Image src="/images/scenes/unsure.svg" alt="" width={640} height={640} />
+          <span>Not sure? Start here</span>
+        </Link>
+      )}
     </div>
   );
 }

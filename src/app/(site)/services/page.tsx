@@ -24,7 +24,7 @@ export default async function Services() {
         <Actions s={s} />
       </div>
       <section className="wrap" style={{ paddingBottom: 80 }} data-zone="service tiles">
-        <Tiles s={s} extra={<Link href="/book?service=not-sure" className="tile plain rise"><span>Not sure? Start here</span></Link>} />
+        <Tiles s={s} unsure />
       </section>
       <section className="section tint">
         <div className="wrap ages" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))" }}>

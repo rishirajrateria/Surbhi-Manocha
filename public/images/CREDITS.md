@@ -1,7 +1,9 @@
 # Stock photographs
 
 Placeholders until the practice's own photographs are uploaded at /admin/media.
-All are CC0 (public domain dedication) from Wikimedia Commons, resized, softened and warmed.
+The drawings in scenes/ were made for this site by scripts/scenes.mjs.
+
+The photographs are all CC0 (public domain dedication) from Wikimedia Commons, resized, softened and warmed.
 
 - individual.webp: crop of clinic.webp, credited below
 - couple.webp: "Adult couple holding hands.jpg", Alice Donovan Rouse (@alicekat), CC0, https://commons.wikimedia.org/wiki/File%3AAdult_couple_holding_hands.jpg
