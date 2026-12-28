@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Actions, Banner, Faq, JsonLd, PostCards, Tiles } from "@/components/ui";
+import { Actions, Banner, Faq, JsonLd, PostCards, serviceImage, Tiles } from "@/components/ui";
 import { Gallery } from "@/components/client";
+import { Sentence } from "@/components/sentence";
+import { Thread } from "@/components/thread";
+import { SERVICES } from "@/content/services";
 import { clinicSchema, faqSchema, meta, personSchema, siteSchema } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { getPosts } from "@/lib/posts";
@@ -24,12 +27,6 @@ const FAQS = [
   { q: "Is counselling confidential?", a: "Yes. What you share stays private, except where there is a serious risk to someone's safety or a legal requirement. This is explained in the first session." },
   { q: "Which service should I choose?", a: "You do not need to know. Choose \"I don't know yet\" when you book or ask for a call back, and we will work it out together." },
 ];
-const AGES = [
-  ["Children", ["Anger, tantrums and fears", "Settling at school", "Changes in the family", "Confidence and friendships"]],
-  ["Teenagers", ["Exam and career pressure", "Low mood and anxiety", "Body image and self-doubt", "Phone and substance use"]],
-  ["Adults", ["Anxiety, depression and OCD", "Work stress and burnout", "Marriage and parenting", "Grief and big changes"]],
-  ["Older adults", ["Life after retirement", "Loneliness", "Loss of a partner or friends", "Illness, sleep and mood"]],
-] as const;
 const FALLBACK = ["family", "teen", "health", "couple", "career", "child"];
 
 export default async function Home() {
@@ -72,16 +69,14 @@ export default async function Home() {
         </Gallery>
       </section>
 
-      <section className="section tint">
-        <div className="wrap">
-          <div className="head"><h2>Support at every age</h2></div>
-          <div className="ages">{AGES.map(([a, l]) => <div key={a}><h3>{a}</h3><ul>{l.map((x) => <li key={x}>{x}</li>)}</ul></div>)}</div>
-        </div>
+      <section className="section tint" data-zone="sentence">
+        <div className="wrap"><Sentence services={Object.fromEntries(SERVICES.map((x) => [x.slug, { name: x.name, image: serviceImage(s, x.slug) }]))} /></div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <div className="head"><h2>How it works</h2></div>
+          <h2>How it works</h2>
+          <Thread />
           <ol className="path">
             <li>Book a time, or leave your number and we will call.</li>
             <li>Meet at the Meerut clinic, or online from home.</li>
