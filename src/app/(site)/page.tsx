@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Actions, Banner, Faq, JsonLd, PostCards, serviceImage, Tiles } from "@/components/ui";
-import { Gallery } from "@/components/client";
 import { Sentence } from "@/components/sentence";
 import { Thread } from "@/components/thread";
 import { SERVICES } from "@/content/services";
 import { clinicSchema, faqSchema, meta, personSchema, siteSchema } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
 import { getPosts } from "@/lib/posts";
-import { getGallery, mediaUrl } from "@/lib/media";
 import { FOCUS_AREAS } from "@/content/places/parse";
 
 export const revalidate = 3600;
@@ -27,10 +25,9 @@ const FAQS = [
   { q: "Is counselling confidential?", a: "Yes. What you share stays private, except where there is a serious risk to someone's safety or a legal requirement. This is explained in the first session." },
   { q: "Which service should I choose?", a: "You do not need to know. Choose \"I don't know yet\" when you book or ask for a call back, and we will work it out together." },
 ];
-const FALLBACK = ["family", "teen", "health", "couple", "career", "child"];
 
 export default async function Home() {
-  const [s, posts, gallery] = await Promise.all([getSettings(), getPosts("blog"), getGallery()]);
+  const [s, posts] = await Promise.all([getSettings(), getPosts("blog")]);
   const wins = s.achievements.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]);
   const list = (hidden = false) => (
     <ul aria-hidden={hidden || undefined}>{wins.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}</ul>
@@ -58,15 +55,6 @@ export default async function Home() {
           <div className="head"><h2>What can we help with?</h2><Link href="/services" className="link">All services</Link></div>
           <Tiles s={s} unsure />
         </div>
-      </section>
-
-      <section className="section tight" style={{ paddingTop: 0 }} data-zone="gallery">
-        <div className="wrap head"><h2>{gallery.length ? "Moments from our practice" : "A calm place to talk"}</h2></div>
-        <Gallery label="Photo gallery. Scroll sideways to see more.">
-          {gallery.length
-            ? gallery.map((g) => <li key={g.id}><Image src={mediaUrl(g.id)} alt={g.alt} width={g.width} height={g.height} sizes="(max-width: 700px) 84vw, 640px" /></li>)
-            : FALLBACK.map((f) => <li key={f}><Image src={`/images/${f}.webp`} alt="" width={720} height={480} sizes="(max-width: 700px) 84vw, 720px" /></li>)}
-        </Gallery>
       </section>
 
       <section className="section tint" data-zone="sentence">

@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { Arrow, Menu } from "./icons";
+import { useEffect, useState } from "react";
+import { Menu } from "./icons";
 import { context, track } from "./track";
 
 const NAV = [["/services", "Services"], ["/about", "About"], ["/blog", "Blog"], ["/news", "News"], ["/contact", "Contact"]];
@@ -40,20 +40,6 @@ export function CopyPhone({ number, children }: { number: string; children: Reac
     >
       <span aria-live="polite">{done ? "Number copied" : children}</span><span className="sr"> (copy number)</span>
     </button>
-  );
-}
-
-export function Gallery({ children, label }: { children: React.ReactNode; label: string }) {
-  const ref = useRef<HTMLUListElement>(null);
-  const go = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.7, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  return (
-    <>
-      <ul className="gallery" ref={ref} tabIndex={0} aria-label={label}>{children}</ul>
-      <div className="wrap btns" style={{ marginTop: 24 }}>
-        <button className="round" aria-label="Previous pictures" onClick={() => go(-1)}><Arrow left /></button>
-        <button className="round" aria-label="Next pictures" onClick={() => go(1)}><Arrow /></button>
-      </div>
-    </>
   );
 }
 

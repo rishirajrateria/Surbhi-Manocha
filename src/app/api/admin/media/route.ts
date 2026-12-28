@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   }
   const id = randomBytes(8).toString("hex");
   const sql = await db();
-  await sql`insert into media (id, mime, bytes, width, height, alt, gallery) values (${id}, 'image/webp', ${out.data}, ${out.info.width}, ${out.info.height}, ${clip(f.get("alt"), 200)}, ${f.get("gallery") === "1"})`;
+  await sql`insert into media (id, mime, bytes, width, height, alt) values (${id}, 'image/webp', ${out.data}, ${out.info.width}, ${out.info.height}, ${clip(f.get("alt"), 200)})`;
   revalidateTag("media", { expire: 0 });
   return Response.json({ url: mediaUrl(id) });
 }

@@ -17,11 +17,9 @@ async function shrink(file: File): Promise<Blob> {
 export function Upload() {
   const [msg, setMsg] = useState<{ ok?: string; error?: string }>({});
   const [busy, setBusy] = useState(false);
-  const [gallery, setGallery] = useState(false);
   const router = useRouter();
   return (
     <div className="stackf">
-      <label className="check"><input type="checkbox" checked={gallery} onChange={(e) => setGallery(e.target.checked)} />Add these to the home page gallery</label>
       <div className="row">
         <input
           type="file" accept="image/*" multiple disabled={busy} aria-label="Choose photos"
@@ -35,7 +33,6 @@ export function Upload() {
               try {
                 const f = new FormData();
                 f.set("file", await shrink(file), file.name);
-                f.set("gallery", gallery ? "1" : "0");
                 const r = await fetch("/api/admin/media", { method: "POST", body: f });
                 if (!r.ok) throw new Error((await r.json().catch(() => null))?.error);
               } catch (x) {

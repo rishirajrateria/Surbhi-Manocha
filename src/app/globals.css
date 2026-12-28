@@ -153,12 +153,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 1000px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Gallery: drag, scroll or use the buttons */
-.gallery { display: flex; gap: clamp(12px, 1.6vw, 22px); overflow-x: auto; scroll-snap-type: x proximity; padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2)); scrollbar-width: none; margin: 0; list-style: none; }
-.gallery::-webkit-scrollbar { display: none; }
-.gallery li { flex: none; scroll-snap-align: center; height: clamp(320px, 44vw, 600px); }
-.gallery { padding-block: 10px 40px; margin-bottom: -30px; }
-.gallery img { height: 100%; width: auto; max-width: 84vw; object-fit: cover; border-radius: var(--r-lg); box-shadow: var(--lift); }
 .round { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--glass); box-shadow: var(--edge), 0 0 0 1px rgb(65 98 90 / .1), var(--lift); cursor: pointer; display: grid; place-items: center; transition: transform .3s; }
 .round:not(:disabled):hover { transform: scale(1.06); }
 

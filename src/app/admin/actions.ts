@@ -203,7 +203,7 @@ export async function saveMedia(f: FormData): Promise<Result> {
   await requireAdmin();
   const id = str(f, "id", 40);
   const sql = await db();
-  const [m] = await sql`update media set alt = ${str(f, "alt", 200)}, gallery = ${f.get("gallery") === "on"} where id = ${id} returning id`;
+  const [m] = await sql`update media set alt = ${str(f, "alt", 200)} where id = ${id} returning id`;
   if (!m) return { error: "That photo was deleted." };
   const use = str(f, "use", 60);
   if (use) {
