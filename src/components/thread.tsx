@@ -14,4 +14,4 @@ const D = POINTS.reduce((d, [x, y], i) => {
   return `${d}Q${px} ${py} ${Math.round((px + x) * 5) / 10} ${Math.round((py + y) * 5) / 10}`;
 }, "");
 
-export const Thread = () => <svg className="thread" viewBox="0 0 1200 250" aria-hidden="true"><path d={D} pathLength={1} /></svg>;
+export const Thread = () => <svg className="thread" viewBox="0 0 1200 250" aria-hidden="true"><path d={D} pathLength={1} /><circle cx="1200" cy={POINTS[329][1]} r="9" /></svg>;

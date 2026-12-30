@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Actions, Banner, Faq, JsonLd, serviceImage, Tiles } from "@/components/ui";
 import { Sentence } from "@/components/sentence";
 import { Thread } from "@/components/thread";
+import { Archway } from "@/components/view";
 import { SERVICES } from "@/content/services";
 import { clinicSchema, faqSchema, meta, personSchema, siteSchema } from "@/lib/seo";
 import { getSettings } from "@/lib/settings";
@@ -40,9 +40,7 @@ export default async function Home() {
           <p className="lede">Counselling, therapy and psychological assessment for children, teenagers, adults, couples and families.</p>
           <Actions s={s} />
         </div>
-        <div className="hero-pic">
-          <div><Image src={s.heroImage || "/images/clinic.webp"} alt={s.heroImage ? "Surbhi Manocha, psychologist in Meerut" : ""} fill priority sizes="(max-width: 860px) 100vw, 45vw" /></div>
-        </div>
+        <Archway photo={s.heroImage} />
       </section>
 
       <section className="marquee" aria-label="Qualifications and recognition" style={{ "--dur": `${wins.length * 11}s` } as React.CSSProperties}>
@@ -60,7 +58,7 @@ export default async function Home() {
         <div className="wrap"><Sentence services={Object.fromEntries(SERVICES.map((x) => [x.slug, { name: x.name, image: serviceImage(s, x.slug) }]))} /></div>
       </section>
 
-      <section className="section">
+      <section className="section tint deep">
         <div className="wrap">
           <h2>How it works</h2>
           <Thread />

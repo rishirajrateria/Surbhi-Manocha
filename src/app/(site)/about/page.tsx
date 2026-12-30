@@ -28,7 +28,7 @@ export default async function About() {
             <p className="lede">From an honours degree in mathematics to a career spent listening. Surbhi is a psychologist in Meerut who works with children, teenagers, adults, couples and families.</p>
             <Actions s={s} />
           </div>
-          <div className="pic"><Image src={pic || "/images/clinic.webp"} alt={pic ? "Surbhi Manocha" : ""} width={960} height={960} priority sizes="(max-width: 860px) 100vw, 480px" /></div>
+          <div className="pic"><Image src={pic || "/images/scenes/room.svg"} alt={pic ? "Surbhi Manocha" : ""} width={960} height={960} priority sizes="(max-width: 860px) 100vw, 480px" /></div>
         </div>
       </div>
       <section className="section tint">
