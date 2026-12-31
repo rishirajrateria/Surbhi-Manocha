@@ -14,7 +14,9 @@ export function JsonLd({ data }: { data: object[] }) {
 }
 export const waLink = (s: Settings, about = "") => `https://wa.me/${s.whatsapp}?text=${encodeURIComponent(about ? `Hello, I would like to know more about ${about}.` : "Hello, I would like to book a counselling session.")}`;
 export const serviceImage = (s: Settings, slug: string) => s.serviceImages[slug] || `/images/scenes/${SERVICES.find((x) => x.slug === slug)?.image ?? "individual"}.svg`;
-export const coverOf = (cover: string) => (cover ? (cover.startsWith("/") ? cover : `/images/${cover}.webp`) : "/images/clinic.webp");
+/** Covers that are shown with a photograph of the practice itself. */
+const OWN: Record<string, string> = { "": "clinic-corner", clinic: "clinic-corner", individual: "clinic-seats", neuro: "clinic-play" };
+export const coverOf = (cover: string) => (cover.startsWith("/") ? cover : `/images/${OWN[cover] ? `practice/${OWN[cover]}` : cover}.webp`);
 
 export function Crumbs({ items }: { items: [string, string][] }) {
   const all: [string, string][] = [["Home", "/"], ...items];
@@ -84,7 +86,7 @@ export async function Banner({ full = false, title = "You can start with one cal
   const about = SERVICES.find((x) => x.slug === service)?.name ?? "";
   return (
     <section className={`banner${full ? " full" : ""}`} data-zone="closing banner">
-      {full && <Image src={s.clinicImage || "/images/scenes/room.svg"} alt={s.clinicImage ? "Surbhi Manocha's counselling clinic in Meerut" : ""} fill sizes="100vw" />}
+      {full && <Image src={s.clinicImage} alt="Surbhi Manocha's counselling clinic in Meerut" fill sizes="100vw" />}
       <div className="wrap banner-grid">
         <div>
           <h2>{title}</h2>

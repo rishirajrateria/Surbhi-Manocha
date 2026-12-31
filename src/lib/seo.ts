@@ -35,7 +35,7 @@ export function clinicSchema(s: Settings) {
     "@id": clinicId,
     name: "Surbhi Manocha, Psychologist & Counsellor",
     url: SITE_URL,
-    image: abs(s.clinicImage || s.heroImage || "/images/clinic.webp"),
+    image: abs(s.clinicImage),
     telephone: s.phone,
     email: s.publicEmail || undefined,
     address: { "@type": "PostalAddress", streetAddress: s.addressLine, addressLocality: s.locality, addressRegion: "Uttar Pradesh", postalCode: s.postalCode, addressCountry: "IN" },
@@ -60,7 +60,7 @@ export const personSchema = (s: Settings) => ({
   name: NAME,
   jobTitle: "Psychologist",
   url: abs("/about"),
-  image: s.aboutImage || s.heroImage ? abs(s.aboutImage || s.heroImage) : undefined,
+  image: abs(s.heroImage),
   worksFor: { "@id": clinicId },
   workLocation: { "@type": "City", name: "Meerut" },
   alumniOf: [

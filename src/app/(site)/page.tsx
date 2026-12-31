@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Link from "next/link";
 import { Actions, Banner, Faq, JsonLd, serviceImage, Tiles } from "@/components/ui";
 import { Sentence } from "@/components/sentence";
@@ -46,6 +47,8 @@ export default async function Home() {
       <section className="marquee" aria-label="Qualifications and recognition" style={{ "--dur": `${wins.length * 11}s` } as React.CSSProperties}>
         <div className="marquee-track">{list()}{list(true)}</div>
       </section>
+
+      <People />
 
       <section className="section" data-zone="service tiles">
         <div className="wrap">

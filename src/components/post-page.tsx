@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Image from "next/image";
 import Link from "next/link";
 import { Banner, Crumbs, coverOf, JsonLd, PostCards } from "./ui";
@@ -37,6 +38,7 @@ export async function PostPage({ p }: { p: Post }) {
           This article gives general information. It is not a diagnosis and does not replace a consultation. In an emergency call 112, or Tele MANAS on 14416.
         </p>
       </article>
+      <People />
       {related.length > 0 && <section className="section tint"><div className="wrap"><div className="head"><h2>Read next</h2></div><PostCards posts={related} /></div></section>}
       <Banner />
     </>

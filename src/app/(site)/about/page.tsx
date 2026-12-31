@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Image from "next/image";
 import Link from "next/link";
 import { Actions, Banner, Crumbs, JsonLd } from "@/components/ui";
@@ -16,7 +17,6 @@ export const metadata = meta({
 export default async function About() {
   const s = await getSettings();
   const wins = s.achievements.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]);
-  const pic = s.aboutImage || s.heroImage;
   return (
     <>
       <JsonLd data={[{ "@type": "ProfilePage", url: abs("/about"), mainEntity: { "@id": ids.personId } }, personSchema(s), clinicSchema(s)]} />
@@ -28,9 +28,10 @@ export default async function About() {
             <p className="lede">From an honours degree in mathematics to a career spent listening. Surbhi is a psychologist in Meerut who works with children, teenagers, adults, couples and families.</p>
             <Actions s={s} />
           </div>
-          <div className="pic"><Image src={pic || "/images/scenes/room.svg"} alt={pic ? "Surbhi Manocha" : ""} width={960} height={960} priority sizes="(max-width: 860px) 100vw, 480px" /></div>
+          <div className="pic"><Image src={s.aboutImage} alt="Surbhi Manocha at her desk in the Meerut clinic" width={960} height={960} priority sizes="(max-width: 860px) 100vw, 480px" /></div>
         </div>
       </div>
+      <People />
       <section className="section tint">
         <div className="wrap two">
           <h2>Her work</h2>

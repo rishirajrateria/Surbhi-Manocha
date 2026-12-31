@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import { Banner, Crumbs } from "@/components/ui";
 import { meta } from "@/lib/seo";
 import { getSettings, prettyPhone } from "@/lib/settings";
@@ -27,6 +28,7 @@ export default async function Privacy() {
         <p>Call or message {prettyPhone(s.phone)}{s.publicEmail && <> or write to <a href={`mailto:${s.publicEmail}`}>{s.publicEmail}</a></>}, and we will act on your request.</p>
       </article>
     </div>
+    <People />
     <Banner />
     </>
   );

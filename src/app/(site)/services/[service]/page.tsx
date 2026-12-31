@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,6 +37,7 @@ export default async function ServicePage({ params }: P) {
           <div className="pic"><Image src={serviceImage(s, x.slug)} alt="" width={960} height={960} priority sizes="(max-width: 860px) 100vw, 480px" /></div>
         </div>
       </div>
+      <People />
       <section className="section tint">
         <div className="wrap">
           <div className="head"><h2>What we can work on</h2></div>

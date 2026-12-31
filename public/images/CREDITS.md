@@ -1,6 +1,8 @@
-# Stock photographs
+# Photographs
 
-Placeholders until the practice's own photographs are uploaded at /admin/media.
+practice/ holds the practice's own photographs, supplied by Surbhi Manocha. Only their lighting and crop were adjusted.
+
+The rest are stock pictures used as article covers.
 The drawings in scenes/ were made for this site by scripts/scenes.mjs.
 
 The photographs are all CC0 (public domain dedication) from Wikimedia Commons, resized, softened and warmed.

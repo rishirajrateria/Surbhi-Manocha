@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Link from "next/link";
 import { Actions, Banner, Crumbs, Faq, JsonLd } from "@/components/ui";
 import { DISTRICTS, DIVISIONS, FOCUS_AREAS, TOWN_LIST } from "@/content/places/parse";
@@ -28,6 +29,7 @@ export default async function State() {
         <p className="lede">Seventy-five districts, several languages, and far too few people to talk to. Find your district, then speak to Surbhi from home or visit her in Meerut.</p>
         <Actions s={s} />
       </div>
+      <People />
       <section className="section" style={{ paddingTop: 0 }} data-zone="main areas">
         <div className="wrap two"><h2>Meerut and nearby</h2><ul className="chips">{FOCUS_AREAS.map((a) => <li key={a.slug}><Link href={`/uttar-pradesh/${a.slug}`}>{a.name}</Link></li>)}</ul></div>
       </section>

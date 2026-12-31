@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import { Booking } from "./booking";
 import { Banner, Crumbs, JsonLd } from "@/components/ui";
 import { SERVICES } from "@/content/services";
@@ -21,6 +22,7 @@ export default async function Book() {
         <h1 style={{ marginBottom: 40 }}>Book a session</h1>
         <Booking services={SERVICES.map((x) => [x.slug, x.name])} inPerson={SERVICES.filter((x) => x.remote === "partial" && x.slug !== "career-counselling" && x.slug !== "personality-testing").map((x) => x.slug)} phone={s.phone} phoneLabel={prettyPhone(s.phone)} whatsapp={s.whatsapp} />
       </div>
+      <People />
       <Banner title="Rather not pick a time?" text="Leave your number, call, or send a WhatsApp message. We will find a time together." />
     </>
   );

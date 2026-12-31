@@ -44,6 +44,9 @@ export type Settings = {
   bingVerification: string;
 };
 
+/** The practice's own photographs, shown until another is chosen at /admin/media. */
+export const PHOTOS = { heroImage: "/images/practice/surbhi.webp", aboutImage: "/images/practice/surbhi-desk.webp", clinicImage: "/images/practice/clinic-room.webp" };
+
 /**
  * Launch values, collected from Surbhi's public listings. Everything here can be
  * changed at /admin/settings without touching code.

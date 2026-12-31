@@ -24,7 +24,7 @@ export default async function Media() {
       <section className="card">
         <h2>Where photos are used</h2>
         <div className="scroll"><table><thead><tr><th>Place</th><th>Now showing</th><th /></tr></thead><tbody>
-          {spots.map(([k, n, v]) => <tr key={k}><td>{n}</td><td>{v ? "Your photo" : k === "heroImage" || k === "aboutImage" ? "No photo of Surbhi yet" : "Stock photo"}</td><td>{v && <ActionForm action={resetImage} submit="Remove" kind="plain" className=""><input type="hidden" name="use" value={k} /></ActionForm>}</td></tr>)}
+          {spots.map(([k, n, v]) => <tr key={k}><td>{n}</td><td>{v ? "Your photo" : ["heroImage", "aboutImage", "clinicImage"].includes(k) ? "Practice photo" : "Drawing"}</td><td>{v && <ActionForm action={resetImage} submit="Remove" kind="plain" className=""><input type="hidden" name="use" value={k} /></ActionForm>}</td></tr>)}
         </tbody></table></div>
       </section>
       <div className="photos">

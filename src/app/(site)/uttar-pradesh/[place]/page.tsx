@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Link from "next/link";
 import { Actions, Banner, Crumbs, Faq, JsonLd, Tiles } from "@/components/ui";
 import { CopyPhone } from "@/components/client";
@@ -52,6 +53,7 @@ async function Meerut() {
           </dl>
         </div>
       </div>
+      <People />
       <section className="section tint" data-zone="service tiles"><div className="wrap"><div className="head"><h2>Services at the Meerut clinic</h2></div><Tiles s={s} /></div></section>
       <section className="section">
         <div className="wrap">
@@ -78,6 +80,7 @@ async function DistrictPage({ d }: { d: District }) {
         <p className="lede" style={{ color: "var(--ink)" }}>{d.intro}</p>
         <Actions s={s} about={`counselling in ${d.name}`} />
       </div>
+      <People />
       <section className="section tint">
         <div className="wrap two even" style={{ alignItems: "start" }}>
           <div><h2 style={{ fontSize: "1.6rem", marginBottom: 12 }}>Students</h2><p>{d.students}</p><h2 style={{ fontSize: "1.6rem", margin: "32px 0 12px" }}>Work and family</h2><p>{d.work}</p></div>
@@ -117,6 +120,7 @@ async function TownPage({ t }: { t: Town }) {
         <p className="lede" style={{ color: "var(--ink)" }}>{t.paras[0]}</p>
         <Actions s={s} about={`counselling in ${short}`} />
       </div>
+      <People />
       <section className="section tint">
         <div className="wrap two even" style={{ alignItems: "start" }}>
           <div className="prose-lines">{t.paras.slice(1).map((p) => <p key={p}>{p}</p>)}</div>

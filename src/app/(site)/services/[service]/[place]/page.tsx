@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -58,6 +59,7 @@ async function InState({ x }: { x: Service }) {
           <div className="pic"><Image src={serviceImage(s, x.slug)} alt="" width={960} height={960} priority sizes="(max-width: 860px) 100vw, 480px" /></div>
         </div>
       </div>
+      <People />
       <section className="section tint">
         <div className="wrap two"><h2>{x.remote === "full" ? "How it works from a distance" : "What is online, and what is not"}</h2><div className="prose-lines">{x.state.body.map((p) => <p key={p}>{p}</p>)}</div></div>
       </section>
@@ -107,6 +109,7 @@ async function InDistrict({ x, d }: { x: Service; d: District }) {
           <div className="pic"><Image src={serviceImage(s, x.slug)} alt="" width={960} height={960} priority sizes="(max-width: 860px) 100vw, 480px" /></div>
         </div>
       </div>
+      <People />
       <section className="section tint">
         <div className="wrap two even">
           <div className="prose-lines"><h2 style={{ marginBottom: 16 }}>{d.name} in context</h2><p>{STUDENT.includes(x.slug) ? d.students : d.work}</p><p><Link className="link" href={`/uttar-pradesh/${d.slug}`}>More about counselling in {d.name}</Link></p></div>

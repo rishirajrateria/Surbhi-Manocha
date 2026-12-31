@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Link from "next/link";
 import { Actions, Banner, Crumbs, JsonLd, Tiles } from "@/components/ui";
 import { SERVICES } from "@/content/services";
@@ -23,6 +24,7 @@ export default async function Services() {
         <p className="lede">Choose what sounds closest. If nothing fits, book anyway, and we will find the right starting point together.</p>
         <Actions s={s} />
       </div>
+      <People />
       <section className="wrap" style={{ paddingBottom: 80 }} data-zone="service tiles">
         <Tiles s={s} unsure />
       </section>

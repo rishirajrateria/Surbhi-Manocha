@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import Link from "next/link";
 import { CopyPhone } from "@/components/client";
 import { Phone, WhatsApp } from "@/components/icons";
@@ -48,6 +49,7 @@ export default async function Hindi() {
           <a href={`tel:${s.phone}`} className="btn ghost"><Phone />कॉल करें</a>
         </div>
       </div>
+      <People />
       <section className="section tint">
         <div className="wrap">
           <div className="head"><h2 style={{ lineHeight: 1.35 }}>हम किन बातों में मदद करते हैं</h2></div>

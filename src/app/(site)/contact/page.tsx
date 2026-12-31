@@ -1,3 +1,4 @@
+import { People } from "@/components/people";
 import { Actions, Banner, Crumbs, JsonLd } from "@/components/ui";
 import { CopyPhone } from "@/components/client";
 import { abs } from "@/lib/site";
@@ -25,6 +26,7 @@ export default async function Contact() {
         <p className="lede">WhatsApp is the quickest. If you would rather talk, call during clinic hours.</p>
         <Actions s={s} />
       </div>
+      <People />
       <section className="section tint">
         <div className="wrap two even" style={{ alignItems: "stretch" }}>
           <dl className="facts">
