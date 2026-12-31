@@ -82,7 +82,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <Banner full title="Come as you are. We will take it from there." text="The clinic is in Begambagh, Meerut. Call, send a WhatsApp message, or leave your number and we will call you." />
+      <Banner home title="Come as you are. We will take it from there." text="The clinic is in Begambagh, Meerut. Call, send a WhatsApp message, or leave your number and we will call you." />
       <section className="section tight" data-zone="faq"><div className="wrap"><Faq items={FAQS} /></div></section>
     </>
   );

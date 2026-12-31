@@ -1,5 +1,5 @@
 import { People } from "@/components/people";
-import { Credentials } from "@/components/ui";
+import { Banner } from "@/components/ui";
 import Link from "next/link";
 export const metadata = { title: "Page not found", robots: { index: false } };
 export default function NotFound() {
@@ -11,7 +11,7 @@ export default function NotFound() {
       <div className="btns"><Link href="/" className="btn">Home</Link><Link href="/services" className="btn ghost">Services</Link><Link href="/contact" className="btn ghost">Contact</Link></div>
       </div>
       <People />
-      <Credentials />
+      <Banner />
     </main>
   );
 }

@@ -101,15 +101,15 @@ export async function Credentials({ hindi = false }: { hindi?: boolean }) {
   );
 }
 
-/** The closing call to action that ends every public page. Everywhere but home, Surbhi's credentials come just before it. */
-export async function Banner({ full = false, hindi = false, title = "You can start with one call.", text, service = "", city = "" }: { full?: boolean; hindi?: boolean; title?: string; text?: string; service?: string; city?: string }) {
+/** The clinic photograph and call to action that end every public page. Everywhere but home, Surbhi's credentials come just before it. */
+export async function Banner({ home = false, hindi = false, title = "You can start with one call.", text, service = "", city = "" }: { home?: boolean; hindi?: boolean; title?: string; text?: string; service?: string; city?: string }) {
   const s = await getSettings();
   const about = SERVICES.find((x) => x.slug === service)?.name ?? "";
   return (
     <>
-    {!full && <Credentials hindi={hindi} />}
-    <section className={`banner${full ? " full" : ""}`} data-zone="closing banner">
-      {full && <Image src={s.clinicImage} alt="Surbhi Manocha's counselling clinic in Meerut" fill sizes="100vw" />}
+    {!home && <Credentials hindi={hindi} />}
+    <section className="banner full" data-zone="closing banner">
+      <Image src={s.clinicImage} alt="Surbhi Manocha's counselling clinic in Meerut" fill sizes="100vw" />
       <div className="wrap banner-grid">
         <div>
           <h2>{title}</h2>
