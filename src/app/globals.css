@@ -149,7 +149,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .marquee li span { color: var(--soft); }
 /* People: a slim strip of real photographs, always drifting right to left */
 .people { overflow: hidden; padding-block: 14px 26px; }
-.people-track { display: flex; width: max-content; animation: slide 70s linear infinite; }
+.people-track { display: flex; width: max-content; animation: slide 64s linear infinite; }
 .people ul { display: flex; margin: 0; padding: 0; list-style: none; }
 .people li { margin: 0 14px 0 0; }
 .people img { display: block; height: clamp(136px, 13vw, 188px); width: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; background: var(--mist); box-shadow: 0 12px 22px -16px rgb(70 74 62 / .45); }
