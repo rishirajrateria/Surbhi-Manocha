@@ -1,6 +1,6 @@
 import { People } from "@/components/people";
 import Link from "next/link";
-import { Actions, Banner, Faq, JsonLd, Tiles } from "@/components/ui";
+import { Actions, Banner, Credentials, Faq, JsonLd, Tiles } from "@/components/ui";
 import { Sentence } from "@/components/sentence";
 import { Thread } from "@/components/thread";
 import { Archway } from "@/components/view";
@@ -48,6 +48,8 @@ export default async function Home() {
           <Tiles s={s} unsure />
         </div>
       </section>
+
+      <Credentials />
 
       <section className="section tint" data-zone="sentence">
         <div className="wrap"><Sentence services={Object.fromEntries(SERVICES.map((x) => [x.slug, x.name]))} /></div>

@@ -291,6 +291,8 @@ img[src*="/scenes/"] { object-position: 50% 6% !important; }
 .cred ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-self: center; margin: 0; padding: 0; list-style: none; }
 .cred li { padding-inline: clamp(12px, 1.4vw, 22px); border-left: 1px solid rgb(217 141 104 / .45); font-size: .95rem; line-height: 1.35; color: var(--soft); }
 .cred li strong { display: block; margin-bottom: 4px; font-weight: 520; font-size: 1.02rem; color: var(--ink); }
+/* After a full section, its padding is already the gap */
+.section + .cred { margin-top: 0; }
 @media (max-width: 1080px) { .cred { grid-template-columns: 1fr; gap: 22px; } }
 @media (max-width: 700px) { .cred { gap: 16px; } .cred-who { gap: 16px; } .cred-who img { width: 76px; height: 88px; border-width: 3px; border-radius: 38px 38px 14px 14px; } .cred ul { grid-template-columns: 1fr 1fr; gap: 12px 0; } .cred li { padding-inline: 11px 6px; font-size: .86rem; line-height: 1.28; } .cred li strong { margin-bottom: 2px; font-size: .94rem; } }
 

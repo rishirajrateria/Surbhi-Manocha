@@ -101,7 +101,7 @@ export async function Credentials({ hindi = false }: { hindi?: boolean }) {
   );
 }
 
-/** The clinic photograph and call to action that end every public page. Everywhere but home, Surbhi's credentials come just before it. */
+/** The clinic photograph and call to action that end every public page. Surbhi's credentials come just before it, except on home, where they follow the services. */
 export async function Banner({ home = false, hindi = false, intern = false, title = "You can start with one call.", text, service = "", city = "" }: { home?: boolean; hindi?: boolean; intern?: boolean; title?: string; text?: string; service?: string; city?: string }) {
   const s = await getSettings();
   const about = SERVICES.find((x) => x.slug === service)?.name ?? (intern ? "the internship" : "");
