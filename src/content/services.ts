@@ -440,6 +440,20 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/** Service names on the Hindi pages. */
+export const HINDI_NAMES: Record<string, string> = {
+  "individual-counselling": "व्यक्तिगत काउंसलिंग",
+  "couple-counselling": "पति-पत्नी की काउंसलिंग",
+  "family-counselling": "पारिवारिक काउंसलिंग",
+  "child-counselling": "बच्चों की काउंसलिंग",
+  "adolescent-counselling": "किशोरों की काउंसलिंग",
+  "career-counselling": "करियर मार्गदर्शन",
+  "iq-testing": "आईक्यू टेस्ट",
+  "personality-testing": "व्यक्तित्व परीक्षण",
+  "neurodevelopmental-assessment": "ऑटिज़्म, एडीएचडी और सीखने की कठिनाई की जाँच",
+  "chronic-health-counselling": "पीसीओएस, आईबीएस और लंबी बीमारी",
+  "pregnancy-postpartum-counselling": "गर्भावस्था और प्रसव के बाद",
+};
 /** Internship applications share the leads table and the calendar, under this service. */
 export const INTERNSHIP = "internship";
 export const serviceBySlug = (s: string) => SERVICES.find((x) => x.slug === s);

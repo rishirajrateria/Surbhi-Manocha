@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Settings } from "@/lib/defaults";
 import { getSettings, prettyPhone } from "@/lib/settings";
-import { INTERNSHIP, SERVICES, type Service } from "@/content/services";
+import { HINDI_NAMES, INTERNSHIP, SERVICES, type Service } from "@/content/services";
 import type { Post } from "@/lib/posts";
 import { fmt } from "@/lib/time";
 import { crumbs as crumbSchema } from "@/lib/seo";
@@ -117,7 +117,7 @@ export async function Banner({ home = false, hindi = false, intern = false, titl
           <Actions s={s} about={about} service={service} intern={intern} hindi={hindi} light />
           <p style={{ marginBottom: 0 }}><CopyPhone number={s.phone}>{prettyPhone(s.phone)}</CopyPhone></p>
         </div>
-        <QuickForm services={intern ? [] : SERVICES.map((x) => [x.slug, x.name])} service={intern ? INTERNSHIP : service} city={city} />
+        <QuickForm services={intern ? [] : SERVICES.map((x) => [x.slug, hindi ? HINDI_NAMES[x.slug] : x.name])} service={intern ? INTERNSHIP : service} city={city} hindi={hindi} />
       </div>
     </section>
     </>

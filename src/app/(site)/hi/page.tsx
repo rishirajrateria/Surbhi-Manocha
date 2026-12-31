@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CopyPhone } from "@/components/client";
 import { Phone, WhatsApp } from "@/components/icons";
 import { Banner, Faq, JsonLd, waLink } from "@/components/ui";
+import { HINDI_NAMES } from "@/content/services";
 import { HINDI_CONCERNS } from "@/content/concerns";
 import { clinicSchema, faqSchema, meta } from "@/lib/seo";
 import { getSettings, prettyPhone } from "@/lib/settings";
@@ -16,17 +17,17 @@ export const metadata = meta({
   languages: { "en-IN": "/", "hi-IN": "/hi" },
 });
 const SERVICES = [
-  ["individual-counselling", "व्यक्तिगत काउंसलिंग", "चिंता, उदासी, घबराहट, ओसीडी, काम का तनाव"],
-  ["couple-counselling", "पति-पत्नी की काउंसलिंग", "झगड़े, दूरी, भरोसा, शादी से पहले की बात"],
-  ["family-counselling", "पारिवारिक काउंसलिंग", "संयुक्त परिवार, बँटवारा, बड़ों और बच्चों के बीच तनाव"],
-  ["child-counselling", "बच्चों की काउंसलिंग", "ज़िद, डर, स्कूल न जाना, पढ़ाई में मन न लगना"],
-  ["adolescent-counselling", "किशोरों की काउंसलिंग", "परीक्षा का दबाव, मोबाइल की लत, नशा, आत्मविश्वास"],
-  ["career-counselling", "करियर मार्गदर्शन", "दसवीं और बारहवीं के बाद सही विषय और कोर्स"],
-  ["iq-testing", "आईक्यू टेस्ट", "बच्चे की सोचने और सीखने की क्षमता को समझना"],
-  ["personality-testing", "व्यक्तित्व परीक्षण", "अपने स्वभाव और व्यवहार को पहचानना"],
-  ["neurodevelopmental-assessment", "ऑटिज़्म, एडीएचडी और सीखने की कठिनाई की जाँच", "बच्चों और किशोरों का विस्तृत आकलन"],
-  ["chronic-health-counselling", "पीसीओएस, आईबीएस और लंबी बीमारी", "बीमारी के साथ आने वाले तनाव में सहारा"],
-  ["pregnancy-postpartum-counselling", "गर्भावस्था और प्रसव के बाद", "माँ बनने से पहले और बाद का मानसिक स्वास्थ्य"],
+  ["individual-counselling", "चिंता, उदासी, घबराहट, ओसीडी, काम का तनाव"],
+  ["couple-counselling", "झगड़े, दूरी, भरोसा, शादी से पहले की बात"],
+  ["family-counselling", "संयुक्त परिवार, बँटवारा, बड़ों और बच्चों के बीच तनाव"],
+  ["child-counselling", "ज़िद, डर, स्कूल न जाना, पढ़ाई में मन न लगना"],
+  ["adolescent-counselling", "परीक्षा का दबाव, मोबाइल की लत, नशा, आत्मविश्वास"],
+  ["career-counselling", "दसवीं और बारहवीं के बाद सही विषय और कोर्स"],
+  ["iq-testing", "बच्चे की सोचने और सीखने की क्षमता को समझना"],
+  ["personality-testing", "अपने स्वभाव और व्यवहार को पहचानना"],
+  ["neurodevelopmental-assessment", "बच्चों और किशोरों का विस्तृत आकलन"],
+  ["chronic-health-counselling", "बीमारी के साथ आने वाले तनाव में सहारा"],
+  ["pregnancy-postpartum-counselling", "माँ बनने से पहले और बाद का मानसिक स्वास्थ्य"],
 ];
 const FAQS = [
   { q: "क्या काउंसलिंग हिंदी में होती है?", a: "हाँ। आप हिंदी, अंग्रेज़ी या दोनों में बात कर सकते हैं।" },
@@ -54,7 +55,7 @@ export default async function Hindi() {
       <section className="section tint">
         <div className="wrap">
           <div className="head"><h2 style={{ lineHeight: 1.35 }}>हम किन बातों में मदद करते हैं</h2></div>
-          <dl className="helps">{SERVICES.map(([k, t, d]) => <div key={k}><dt><Link className="link" href={`/services/${k}`}>{t}</Link></dt><dd>{d}</dd></div>)}</dl>
+          <dl className="helps">{SERVICES.map(([k, d]) => <div key={k}><dt><Link className="link" href={`/services/${k}`}>{HINDI_NAMES[k]}</Link></dt><dd>{d}</dd></div>)}</dl>
         </div>
       </section>
       <section className="section tight">

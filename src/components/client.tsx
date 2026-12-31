@@ -43,14 +43,15 @@ export function CopyPhone({ number, children }: { number: string; children: Reac
   );
 }
 
-export function QuickForm({ services, service = "", city = "" }: { services: [string, string][]; service?: string; city?: string }) {
+export function QuickForm({ services, service = "", city = "", hindi = false }: { services: [string, string][]; service?: string; city?: string; hindi?: boolean }) {
+  const w = (en: string, hi: string) => (hindi ? hi : en);
   const [state, set] = useState<"idle" | "busy" | "done">("idle");
   const [error, setError] = useState("");
   if (state === "done")
     return (
       <div className="quick" role="status">
-        <h3>Thank you. We have your number.</h3>
-        <p style={{ margin: 0, color: "var(--soft)" }}>You will get a call or a WhatsApp message during clinic hours. If it is urgent, please call us now.</p>
+        <h3>{w("Thank you. We have your number.", "धन्यवाद। आपका नंबर मिल गया।")}</h3>
+        <p style={{ margin: 0, color: "var(--soft)" }}>{w("You will get a call or a WhatsApp message during clinic hours. If it is urgent, please call us now.", "क्लिनिक के समय में आपको फ़ोन या व्हाट्सऐप आएगा। ज़रूरी हो तो अभी कॉल कीजिए।")}</p>
       </div>
     );
   return (
@@ -63,24 +64,26 @@ export function QuickForm({ services, service = "", city = "" }: { services: [st
         setError("");
         try {
           const r = await fetch("/api/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...Object.fromEntries(f), city, page: location.pathname, ...context() }) });
+          if (r.status === 400 && hindi) throw new Error("कृपया मोबाइल नंबर जाँचें। इसमें 10 अंक होने चाहिए।");
+          if (!r.ok && hindi) throw new Error();
           if (!r.ok) throw new Error((await r.json().catch(() => null))?.error);
           set("done");
         } catch (x) {
-          setError(x instanceof Error && x.name === "Error" && x.message ? x.message : "That did not go through. Please call or WhatsApp us.");
+          setError(x instanceof Error && x.name === "Error" && x.message ? x.message : w("That did not go through. Please call or WhatsApp us.", "नंबर नहीं पहुँच पाया। कृपया कॉल या व्हाट्सऐप कीजिए।"));
           set("idle");
         }
       }}
     >
-      <h3>{services.length ? "Ask for a call back" : "Ask about the internship"}</h3>
+      <h3>{services.length ? w("Ask for a call back", "अपना नंबर छोड़ें") : "Ask about the internship"}</h3>
       <div className="field">
-        <label htmlFor="q-phone">Mobile number</label>
+        <label htmlFor="q-phone">{w("Mobile number", "मोबाइल नंबर")}</label>
         <input id="q-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="98765 43210" aria-describedby={error ? "q-err" : undefined} />
       </div>
       {services.length ? (
         <div className="field">
-          <label htmlFor="q-service">What is it about?</label>
+          <label htmlFor="q-service">{w("What is it about?", "किस बारे में बात करनी है?")}</label>
           <select id="q-service" name="service" defaultValue={service || "not-sure"}>
-            <option value="not-sure">I don&apos;t know yet</option>
+            <option value="not-sure">{w("I don't know yet", "अभी पता नहीं")}</option>
             {services.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
           </select>
         </div>
@@ -92,7 +95,7 @@ export function QuickForm({ services, service = "", city = "" }: { services: [st
       )}
       <div className="hp" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {error && <p id="q-err" className="err" role="alert" style={{ margin: 0 }}>{error}</p>}
-      <button className="btn" disabled={state === "busy"}>{state === "busy" ? "Sending" : "Call me back"}</button>
+      <button className="btn" disabled={state === "busy"}>{state === "busy" ? w("Sending", "भेज रहे हैं") : w("Call me back", "मुझे कॉल करें")}</button>
     </form>
   );
 }
