@@ -440,5 +440,7 @@ export const SERVICES: Service[] = [
   },
 ];
 
+/** Internship applications share the leads table and the calendar, under this service. */
+export const INTERNSHIP = "internship";
 export const serviceBySlug = (s: string) => SERVICES.find((x) => x.slug === s);
-export const serviceName = (s: string) => (s === "not-sure" ? "I don't know yet" : serviceBySlug(s)?.name ?? s);
+export const serviceName = (s: string) => (s === "not-sure" ? "I don't know yet" : s === INTERNSHIP ? "Internship" : serviceBySlug(s)?.name ?? s);

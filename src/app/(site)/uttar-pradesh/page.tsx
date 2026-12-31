@@ -53,7 +53,7 @@ export default async function State() {
         <div className="wrap two"><h2>Towns and cities</h2><ul className="chips">{TOWN_LIST.map((t) => <li key={t.slug}><Link href={`/uttar-pradesh/${t.slug}`}>{t.name}</Link></li>)}</ul></div>
       </section>
       <section className="section tint">
-        <div className="wrap two"><h2>By service, statewide</h2><ul className="chips">{SERVICES.map((x) => <li key={x.slug}><Link href={`/services/${x.slug}/uttar-pradesh`}>{x.name}</Link></li>)}</ul></div>
+        <div className="wrap two"><h2>By service, statewide</h2><ul className="chips"><li><Link href="/internship/uttar-pradesh">Psychology internship</Link></li>{SERVICES.map((x) => <li key={x.slug}><Link href={`/services/${x.slug}/uttar-pradesh`}>{x.name}</Link></li>)}</ul></div>
       </section>
       <section className="section"><div className="wrap"><Faq items={FAQS} /></div></section>
       <Banner city="Uttar Pradesh" />

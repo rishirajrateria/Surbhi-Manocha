@@ -27,8 +27,12 @@ export function daySlots(date: string, s: Settings): Range[] {
   return out;
 }
 
-export async function availability(now = new Date()) {
-  const s = await getFreshSettings();
+/** Interviews have their own days, hours and length, but share Surbhi's one diary: nothing can overlap. */
+const interviews = (s: Settings): Settings => ({ ...s, days: s.internDays, open: s.internOpen, close: s.internClose, slotMinutes: s.internMinutes, gapMinutes: 0 });
+
+export async function availability(kind: "session" | "interview" = "session", now = new Date()) {
+  const all = await getFreshSettings();
+  const s = kind === "interview" ? interviews(all) : all;
   const sql = await db();
   const from = istDate(now);
   const until = addDays(from, s.daysAhead + 1);

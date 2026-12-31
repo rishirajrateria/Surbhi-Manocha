@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { Menu } from "./icons";
 import { context, track } from "./track";
 
-const NAV = [["/services", "Services"], ["/about", "About"], ["/blog", "Blog"], ["/news", "News"], ["/contact", "Contact"]];
+const NAV = [["/services", "Services"], ["/internship", "Internship"], ["/about", "About"], ["/blog", "Blog"], ["/news", "News"], ["/contact", "Contact"]];
 
 export function Nav() {
   const path = usePathname();
@@ -71,18 +71,25 @@ export function QuickForm({ services, service = "", city = "" }: { services: [st
         }
       }}
     >
-      <h3>Ask for a call back</h3>
+      <h3>{services.length ? "Ask for a call back" : "Ask about the internship"}</h3>
       <div className="field">
         <label htmlFor="q-phone">Mobile number</label>
         <input id="q-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="98765 43210" aria-describedby={error ? "q-err" : undefined} />
       </div>
-      <div className="field">
-        <label htmlFor="q-service">What is it about?</label>
-        <select id="q-service" name="service" defaultValue={service || "not-sure"}>
-          <option value="not-sure">I don&apos;t know yet</option>
-          {services.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-        </select>
-      </div>
+      {services.length ? (
+        <div className="field">
+          <label htmlFor="q-service">What is it about?</label>
+          <select id="q-service" name="service" defaultValue={service || "not-sure"}>
+            <option value="not-sure">I don&apos;t know yet</option>
+            {services.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+          </select>
+        </div>
+      ) : (
+        <>
+          <input type="hidden" name="service" value={service} />
+          <div className="field"><label htmlFor="q-name">Your name</label><input id="q-name" name="name" autoComplete="name" maxLength={80} /></div>
+        </>
+      )}
       <div className="hp" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       {error && <p id="q-err" className="err" role="alert" style={{ margin: 0 }}>{error}</p>}
       <button className="btn" disabled={state === "busy"}>{state === "busy" ? "Sending" : "Call me back"}</button>

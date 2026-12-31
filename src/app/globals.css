@@ -103,7 +103,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav a:not(.btn)[aria-current] { background: rgb(65 98 90 / .1); }
 .nav .btn { min-height: 48px; margin-left: 10px; }
 .burger { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 1040px) { .nav a:not(.btn) { padding-inline: 10px; } .nav { gap: 0; } }
+@media (max-width: 940px) {
   .burger { display: grid; place-items: center; width: 48px; height: 48px; margin-right: 6px; background: none; border: 0; cursor: pointer; }
   .nav { display: none; position: absolute; inset: calc(100% + 8px) 0 auto; flex-direction: column; align-items: stretch; gap: 0; padding: 12px 24px 24px; background: rgb(252 250 253 / .97); border-radius: 30px; box-shadow: var(--edge), 0 24px 60px -16px rgb(70 74 62 / .45); }
   .nav[data-open="true"] { display: flex; }
@@ -184,9 +185,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* How it works: the thread loosens above the three steps */
 .thread { display: block; width: 100%; height: auto; margin: clamp(8px, 2vw, 24px) 0 clamp(14px, 2vw, 28px); overflow: visible; }
 .thread path { fill: none; stroke: var(--sage); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 4vw, 64px); }
+ol.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px clamp(20px, 4vw, 64px); }
 .path li { font-size: clamp(1.2rem, 1.6vw, 1.4rem); line-height: 1.42; text-wrap: balance; }
-@media (max-width: 760px) { .path { grid-template-columns: 1fr; } .path li { padding-left: 18px; border-left: 2px solid rgb(65 98 90 / .3); } .thread path { stroke-width: 4.5; } }
+@media (max-width: 760px) { ol.path { grid-template-columns: 1fr; } .path li { padding-left: 18px; border-left: 2px solid rgb(65 98 90 / .3); } .thread path { stroke-width: 4.5; } }
 
 /* Drawn scenes keep their top edge when a frame is wider than it is tall */
 img[src*="/scenes/"] { object-position: 50% 6% !important; }
@@ -330,6 +331,8 @@ img[src*="/scenes/"] { object-position: 50% 6% !important; }
 /* Booking */
 .booking { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
 @media (max-width: 900px) { .booking { grid-template-columns: 1fr; } }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 560px) { .pair { grid-template-columns: 1fr; } }
 .cal { border-radius: 34px; background: var(--glass); box-shadow: var(--edge), var(--lift); padding: clamp(14px, 2vw, 24px); }
 .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-weight: 600; font-size: 1.2rem; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }

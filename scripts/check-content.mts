@@ -79,6 +79,7 @@ const compare = (label: string, group: Page[]) => {
 const list = [...pages.values()];
 compare("Place pages", list.filter((p) => /^\/uttar-pradesh\/./.test(p.path)));
 for (const s of new Set(list.map((p) => p.path.match(/^\/services\/([^/]+)\/./)?.[1]).filter(Boolean))) compare(`Service: ${s}`, list.filter((p) => p.path.startsWith(`/services/${s}/`)));
+compare("Internship pages", list.filter((p) => /^\/internship\/(?!apply|uttar-pradesh)./.test(p.path)));
 compare("Services in Ghaziabad", list.filter((p) => p.path.endsWith("/ghaziabad") && p.path.startsWith("/services")));
 console.log(`\n${pages.size} pages crawled, ${listed.size} in the sitemap, ${problems.length} problems`);
 problems.slice(0, 60).forEach((p) => console.log(" -", p));

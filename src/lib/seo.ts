@@ -95,4 +95,14 @@ export const serviceSchema = (s: Service, path: string, description: string, are
     { "@type": "ServiceChannel", serviceUrl: abs(`/book?service=${s.slug}`), availableLanguage: ["Hindi", "English"] },
   ],
 });
+export const internSchema = (path: string, description: string) => ({
+  "@type": "EducationalOccupationalProgram",
+  "@id": abs(`${path}#internship`),
+  name: "Psychology Internship",
+  programType: "Internship",
+  description,
+  url: abs(path),
+  provider: { "@id": clinicId },
+  educationalCredentialAwarded: "Certificate of Internship",
+});
 export const ids = { clinicId, personId, siteId };

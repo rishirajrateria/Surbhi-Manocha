@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import type postgres from "postgres";
-import { serviceBySlug } from "@/content/services";
+import { INTERNSHIP, serviceBySlug } from "@/content/services";
 import { authReady, checkPassword, endSession, requireAdmin, startSession } from "@/lib/auth";
 import { db, hasDb } from "@/lib/db";
 import type { Settings } from "@/lib/defaults";
@@ -92,8 +92,8 @@ export async function saveLeadAdmin(f: FormData): Promise<Result> {
   const amount = str(f, "amount", 12).replace(/[,₹\s]/g, "");
   if (amount && !/^\d{1,8}$/.test(amount)) return { error: "The amount should be a whole number of rupees." };
   const row = {
-    kind: start ? "booking" : "enquiry", name: str(f, "name", 80), phone, email: str(f, "email", 120), service: serviceBySlug(str(f, "service")) ? str(f, "service") : "not-sure",
-    mode: ["Clinic", "Online"].includes(str(f, "mode")) ? str(f, "mode") : "", city: str(f, "city", 60), notes: str(f, "notes", 5000),
+    kind: start ? "booking" : "enquiry", name: str(f, "name", 80), phone, email: str(f, "email", 120), service: serviceBySlug(str(f, "service")) || str(f, "service") === INTERNSHIP ? str(f, "service") : "not-sure",
+    mode: ["Clinic", "Online", "Phone"].includes(str(f, "mode")) ? str(f, "mode") : "", city: str(f, "city", 60), notes: str(f, "notes", 5000),
     slot_start: start, slot_end: end, slot_active: active, status_id: status?.id ?? null,
     payment: ["unpaid", "paid", "refunded"].includes(payment) ? payment : "unpaid", amount: amount ? Number(amount) : null, payment_ref: str(f, "payment_ref", 120), updated_at: new Date(),
   };
@@ -277,12 +277,16 @@ export async function saveSettings(f: FormData): Promise<Result> {
   if (Boolean(breakStart) !== Boolean(breakEnd) || (breakStart && breakEnd <= breakStart)) return { error: "Please check the break times." };
   const days = f.getAll("days").map(Number).filter((d) => d >= 0 && d <= 6);
   if (!days.length) return { error: "Choose at least one working day." };
+  const internOpen = str(f, "internOpen");
+  const internClose = str(f, "internClose");
+  if (!isTime(internOpen) || !isTime(internClose) || internClose <= internOpen) return { error: "Internship interviews must end after they start." };
   const num = (k: string, lo: number, hi: number) => Math.min(hi, Math.max(lo, int(f, k)));
   await patchSettings({
     phone, phone2, whatsapp: wa.slice(1), ...urls, geo, open, close, breakStart, breakEnd, days,
     publicEmail: str(f, "publicEmail"), leadEmail: mails.join(", "), addressLine: str(f, "addressLine", 300), locality: str(f, "locality", 60) || "Meerut", postalCode: str(f, "postalCode", 6),
     registration: str(f, "registration", 200), achievements: str(f, "achievements", 3000).replace(/\r/g, ""),
     slotMinutes: num("slotMinutes", 10, 240), gapMinutes: num("gapMinutes", 0, 120), noticeHours: num("noticeHours", 0, 168), daysAhead: num("daysAhead", 1, 120),
+    internOpen, internClose, internDays: f.getAll("internDays").map(Number).filter((d) => d >= 0 && d <= 6), internMinutes: num("internMinutes", 10, 120),
     indexScope: str(f, "indexScope") === "all" ? "all" : "region", googleVerification: code(str(f, "googleVerification", 300)), bingVerification: code(str(f, "bingVerification", 300)),
   });
   revalidatePath("/", "layout");

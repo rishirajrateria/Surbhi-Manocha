@@ -37,6 +37,8 @@ create table if not exists leads (
 );
 -- The database itself refuses a double booking.
 create unique index if not exists leads_slot_once on leads (slot_start) where slot_active;
+-- Internship applications keep their extra answers here.
+alter table leads add column if not exists details jsonb not null default '{}'::jsonb;
 create index if not exists leads_created on leads (created_at desc);
 create table if not exists blocks (
   id serial primary key,

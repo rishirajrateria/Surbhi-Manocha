@@ -1,3 +1,4 @@
+import { INTERNSHIP } from "@/content/services";
 import { db } from "./db";
 import { CHANNELS } from "./channel";
 import { addDays, fromIst, isDate, istDate } from "./time";
@@ -30,12 +31,12 @@ export function parseFilters(sp: SP): Filters {
 const like = (s: string) => `%${s.replace(/[\\%_]/g, "\\$&")}%`;
 
 export const METRICS = [
-  ["visitors", "Visitors"], ["pageview", "Page views"], ["leads", "Leads"], ["bookings", "Bookings"],
+  ["visitors", "Visitors"], ["pageview", "Page views"], ["leads", "Leads"], ["bookings", "Bookings"], ["interns", "Internship leads"],
   ["call", "Call clicks"], ["whatsapp", "WhatsApp clicks"], ["copy_phone", "Number copied"], ["book_click", "Book clicks"],
 ] as const;
 export type Metric = (typeof METRICS)[number][0];
 type Counts = Record<Metric, number>;
-const zero = (): Counts => ({ visitors: 0, pageview: 0, leads: 0, bookings: 0, call: 0, whatsapp: 0, copy_phone: 0, book_click: 0 });
+const zero = (): Counts => ({ visitors: 0, pageview: 0, leads: 0, bookings: 0, interns: 0, call: 0, whatsapp: 0, copy_phone: 0, book_click: 0 });
 
 export async function stats(f: Filters) {
   const sql = await db();
@@ -49,17 +50,20 @@ export async function stats(f: Filters) {
   const ld = (a: Date, b: Date) => sql`created_at >= ${a} and created_at < ${b} ${leadDims}`;
   const day = sql`(created_at at time zone 'Asia/Kolkata')::date::text`;
 
+  const intern = sql`service = ${INTERNSHIP}`;
+
   const total = async (a: Date, b: Date) => {
     const [types, [v], [l]] = await Promise.all([
       sql`select type, count(*)::int n from events where ${ev(a, b)} group by type`,
       sql`select count(distinct visitor)::int n from events where type = 'pageview' and ${ev(a, b)}`,
-      sql`select count(*)::int n, count(*) filter (where kind = 'booking')::int b from leads where ${ld(a, b)}`,
+      sql`select count(*) filter (where not ${intern})::int n, count(*) filter (where kind = 'booking' and not ${intern})::int b, count(*) filter (where ${intern})::int i from leads where ${ld(a, b)}`,
     ]);
     const c = zero();
     for (const t of types) if (t.type in c) c[t.type as Metric] = t.n;
     c.visitors = v.n;
     c.leads = l.n;
     c.bookings = l.b;
+    c.interns = l.i;
     return c;
   };
 
@@ -68,7 +72,7 @@ export async function stats(f: Filters) {
     total(before, start),
     sql`select ${day} d, type, count(*)::int n from events where ${ev(start, end)} group by 1, 2`,
     sql`select ${day} d, count(distinct visitor)::int n from events where type = 'pageview' and ${ev(start, end)} group by 1`,
-    sql`select ${day} d, count(*)::int n, count(*) filter (where kind = 'booking')::int b from leads where ${ld(start, end)} group by 1`,
+    sql`select ${day} d, count(*) filter (where not ${intern})::int n, count(*) filter (where kind = 'booking' and not ${intern})::int b, count(*) filter (where ${intern})::int i from leads where ${ld(start, end)} group by 1`,
     sql`select path, count(*) filter (where type = 'pageview')::int views, count(distinct visitor) filter (where type = 'pageview')::int visitors, count(*) filter (where type = 'call')::int calls, count(*) filter (where type = 'whatsapp')::int wa, count(*) filter (where type = 'copy_phone')::int copies from events where ${ev(start, end)} group by path order by views desc, visitors desc limit 25`,
     sql`select page as path, count(*)::int n from leads where ${ld(start, end)} group by page`,
     sql`select path, count(*)::int n from (select distinct on (session) session, path from events where type = 'pageview' and session <> '' and ${ev(start, end)} order by session, created_at) x group by path order by n desc limit 12`,
@@ -90,7 +94,7 @@ export async function stats(f: Filters) {
   }
   for (const r of dayTypes) if (r.type in zero()) at.get(r.d)![r.type as Metric] = r.n;
   for (const r of dayVisitors) at.get(r.d)!.visitors = r.n;
-  for (const r of dayLeads) Object.assign(at.get(r.d)!, { leads: r.n, bookings: r.b });
+  for (const r of dayLeads) Object.assign(at.get(r.d)!, { leads: r.n, bookings: r.b, interns: r.i });
 
   const byPage = new Map(pageLeads.map((r) => [r.path, r.n as number]));
   const byChannel = new Map(channelLeads.map((r) => [r.channel, r.n as number]));
@@ -111,7 +115,7 @@ export async function stats(f: Filters) {
 export type LeadRow = {
   id: number; kind: "booking" | "enquiry"; name: string; phone: string; email: string; service: string; mode: string; city: string; message: string;
   slot_start: Date | null; slot_end: Date | null; slot_active: boolean; status_id: number | null; status: string | null; payment: string; amount: number | null; payment_ref: string; notes: string;
-  page: string; landing: string; channel: string; referrer: string; campaign: string; visitor: string; email_sent: boolean; created_at: Date;
+  page: string; landing: string; channel: string; referrer: string; campaign: string; visitor: string; details: Record<string, string>; email_sent: boolean; created_at: Date;
 };
 export type Status = { id: number; name: string; color: string; sort: number; is_default: boolean; frees_slot: boolean };
 export async function statuses() {
@@ -120,12 +124,12 @@ export async function statuses() {
 }
 
 /** Used by the list and by the CSV export, so both always show the same rows. */
-export async function findLeads(sp: SP, limit: number, offset = 0) {
+export async function findLeads(sp: SP, limit: number, offset = 0, interns = one(sp.service) === INTERNSHIP) {
   const sql = await db();
   const q = one(sp.q).trim().slice(0, 80);
   const digits = q.replace(/\D/g, "");
   const status = /^\d{1,9}$/.test(one(sp.status)) ? Number(one(sp.status)) : 0;
-  const where = sql`true
+  const where = sql`${interns ? sql`l.service = ${INTERNSHIP}` : sql`l.service <> ${INTERNSHIP}`}
     ${status ? sql`and l.status_id = ${status}` : sql``}
     ${["unpaid", "paid", "refunded"].includes(one(sp.payment)) ? sql`and l.payment = ${one(sp.payment)}` : sql``}
     ${["booking", "enquiry"].includes(one(sp.kind)) ? sql`and l.kind = ${one(sp.kind)}` : sql``}
@@ -133,7 +137,7 @@ export async function findLeads(sp: SP, limit: number, offset = 0) {
     ${one(sp.channel) ? sql`and l.channel = ${one(sp.channel)}` : sql``}
     ${isDate(one(sp.from)) ? sql`and l.created_at >= ${fromIst(one(sp.from), "00:00")}` : sql``}
     ${isDate(one(sp.to)) ? sql`and l.created_at < ${fromIst(addDays(one(sp.to), 1), "00:00")}` : sql``}
-    ${q ? sql`and (l.name ilike ${like(q)} or l.email ilike ${like(q)} or l.city ilike ${like(q)} or l.notes ilike ${like(q)} ${digits.length >= 3 ? sql`or l.phone like ${`%${digits}%`}` : sql``})` : sql``}`;
+    ${q ? sql`and (l.name ilike ${like(q)} or l.email ilike ${like(q)} or l.city ilike ${like(q)} or l.notes ilike ${like(q)} or l.details::text ilike ${like(q)} ${digits.length >= 3 ? sql`or l.phone like ${`%${digits}%`}` : sql``})` : sql``}`;
   const [rows, [sum]] = await Promise.all([
     sql<LeadRow[]>`select l.*, s.name as status from leads l left join statuses s on s.id = l.status_id where ${where} order by l.created_at desc limit ${limit} offset ${offset}`,
     sql`select count(*)::int n, coalesce(sum(amount) filter (where payment = 'paid'), 0)::int paid from leads l where ${where}`,

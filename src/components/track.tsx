@@ -39,6 +39,7 @@ export function Tracker({ phones }: { phones: string[] }) {
       if (where === "emergency") track("emergency", href.slice(4));
       else if (href.startsWith("tel:")) track("call", where);
       else if (href.includes("wa.me/")) track("whatsapp", where);
+      else if (href.startsWith("/internship/apply")) track("apply_click", where);
       else if (href.startsWith("/book")) track("book_click", where);
       else if (href.startsWith("mailto:")) track("email", where);
       else if (el.dataset.track) track(el.dataset.track, where);

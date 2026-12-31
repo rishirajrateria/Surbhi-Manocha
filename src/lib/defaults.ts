@@ -38,6 +38,11 @@ export type Settings = {
   gapMinutes: number;
   noticeHours: number;
   daysAhead: number;
+  /** Internship interviews keep their own hours */
+  internDays: number[];
+  internOpen: string;
+  internClose: string;
+  internMinutes: number;
   /** "region" = index Meerut-region service pages only; "all" = every UP page */
   indexScope: "region" | "all";
   googleVerification: string;
@@ -86,6 +91,10 @@ export const DEFAULTS: Settings = {
   gapMinutes: 0,
   noticeHours: 4,
   daysAhead: 30,
+  internDays: [1, 2, 3, 4, 5, 6],
+  internOpen: "17:00",
+  internClose: "18:00",
+  internMinutes: 20,
   indexScope: "region",
   googleVerification: "",
   bingVerification: "",

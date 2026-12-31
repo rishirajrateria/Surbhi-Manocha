@@ -96,7 +96,7 @@ async function DistrictPage({ d }: { d: District }) {
       <section className="section" data-zone="service list">
         <div className="wrap">
           <div className="head"><h2>Services for {d.name}</h2></div>
-          <ul className="chips">{SERVICES.map((x) => <li key={x.slug}><Link href={`/services/${x.slug}/${d.slug}`}>{x.name}</Link></li>)}</ul>
+          <ul className="chips">{SERVICES.map((x) => <li key={x.slug}><Link href={`/services/${x.slug}/${d.slug}`}>{x.name}</Link></li>)}<li><Link href={`/internship/${d.slug}`}>Psychology internship</Link></li></ul>
         </div>
       </section>
       <section className="section tint"><div className="wrap"><Faq items={[d.faq]} title={`Asked in ${d.name}`} /></div></section>
@@ -133,7 +133,7 @@ async function TownPage({ t }: { t: Town }) {
       </section>
       <section className="section"><div className="wrap"><Faq items={t.faqs} title={`Asked in ${short}`} /></div></section>
       <section className="section tight" style={{ paddingTop: 0 }} data-zone="service list">
-        <div className="wrap two"><h2>Services</h2><ul className="chips">{SERVICES.map((x) => <li key={x.slug}><Link href={inMeerut ? `/services/${x.slug}` : `/services/${x.slug}/${parent.slug}`}>{x.name}</Link></li>)}</ul></div>
+        <div className="wrap two"><h2>Services</h2><ul className="chips">{SERVICES.map((x) => <li key={x.slug}><Link href={inMeerut ? `/services/${x.slug}` : `/services/${x.slug}/${parent.slug}`}>{x.name}</Link></li>)}<li><Link href={`/internship/${t.slug}`}>Psychology internship</Link></li></ul></div>
       </section>
       <Banner city={short} title={`Talk to us from ${short}.`} />
     </>

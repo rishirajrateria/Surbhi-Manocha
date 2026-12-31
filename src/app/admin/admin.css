@@ -40,7 +40,7 @@
 .msg-err { color: #a5342b; font-weight: 550; }
 .filters { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr)); align-items: end; }
 
-.kpis { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.kpis { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .kpi { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px; text-decoration: none; }
 .kpi:hover { border-color: #a895ae; }
 .kpi[aria-current] { border-color: var(--sage); box-shadow: inset 0 -3px var(--sage); }

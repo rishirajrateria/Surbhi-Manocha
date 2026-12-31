@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Settings } from "@/lib/defaults";
 import { getSettings, prettyPhone } from "@/lib/settings";
-import { SERVICES, type Service } from "@/content/services";
+import { INTERNSHIP, SERVICES, type Service } from "@/content/services";
 import type { Post } from "@/lib/posts";
 import { fmt } from "@/lib/time";
 import { crumbs as crumbSchema } from "@/lib/seo";
@@ -28,10 +28,10 @@ export function Crumbs({ items }: { items: [string, string][] }) {
   );
 }
 
-export function Actions({ s, about = "", service = "", light = false }: { s: Settings; about?: string; service?: string; light?: boolean }) {
+export function Actions({ s, about = "", service = "", light = false, intern = false }: { s: Settings; about?: string; service?: string; light?: boolean; intern?: boolean }) {
   return (
     <div className="btns">
-      <Link href={service ? `/book?service=${service}` : "/book"} className={`btn${light ? " light" : ""}`}>Book a session</Link>
+      <Link href={intern ? "/internship/apply" : service ? `/book?service=${service}` : "/book"} className={`btn${light ? " light" : ""}`}>{intern ? "Apply for the internship" : "Book a session"}</Link>
       <a href={waLink(s, about)} className="btn wa" target="_blank" rel="noopener"><WhatsApp />WhatsApp</a>
       <a href={`tel:${s.phone}`} className="btn ghost"><Phone />Call now</a>
     </div>
@@ -102,9 +102,9 @@ export async function Credentials({ hindi = false }: { hindi?: boolean }) {
 }
 
 /** The clinic photograph and call to action that end every public page. Everywhere but home, Surbhi's credentials come just before it. */
-export async function Banner({ home = false, hindi = false, title = "You can start with one call.", text, service = "", city = "" }: { home?: boolean; hindi?: boolean; title?: string; text?: string; service?: string; city?: string }) {
+export async function Banner({ home = false, hindi = false, intern = false, title = "You can start with one call.", text, service = "", city = "" }: { home?: boolean; hindi?: boolean; intern?: boolean; title?: string; text?: string; service?: string; city?: string }) {
   const s = await getSettings();
-  const about = SERVICES.find((x) => x.slug === service)?.name ?? "";
+  const about = SERVICES.find((x) => x.slug === service)?.name ?? (intern ? "the internship" : "");
   return (
     <>
     {!home && <Credentials hindi={hindi} />}
@@ -114,10 +114,10 @@ export async function Banner({ home = false, hindi = false, title = "You can sta
         <div>
           <h2>{title}</h2>
           <p>{text ?? "Call, send a WhatsApp message, or leave your number and we will call you. No referral needed."}</p>
-          <Actions s={s} about={about} service={service} light />
+          <Actions s={s} about={about} service={service} intern={intern} light />
           <p style={{ marginBottom: 0 }}><CopyPhone number={s.phone}>{prettyPhone(s.phone)}</CopyPhone></p>
         </div>
-        <QuickForm services={SERVICES.map((x) => [x.slug, x.name])} service={service} city={city} />
+        <QuickForm services={intern ? [] : SERVICES.map((x) => [x.slug, x.name])} service={intern ? INTERNSHIP : service} city={city} />
       </div>
     </section>
     </>

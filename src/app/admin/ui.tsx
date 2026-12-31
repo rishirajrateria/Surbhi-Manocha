@@ -6,7 +6,7 @@ import { setPayment, setStatus, type Result } from "./actions";
 
 export function AdminNav() {
   const p = usePathname();
-  const items = [["/admin", "Dashboard"], ["/admin/leads", "Leads"], ["/admin/calendar", "Calendar"], ["/admin/posts", "Posts"], ["/admin/media", "Photos"], ["/admin/settings", "Settings"]];
+  const items = [["/admin", "Dashboard"], ["/admin/leads", "Leads"], ["/admin/internships", "Internships"], ["/admin/calendar", "Calendar"], ["/admin/posts", "Posts"], ["/admin/media", "Photos"], ["/admin/settings", "Settings"]];
   return <nav aria-label="Admin">{items.map(([h, n]) => <Link key={h} href={h} aria-current={(h === "/admin" ? p === h : p.startsWith(h)) ? "page" : undefined}>{n}</Link>)}</nav>;
 }
 

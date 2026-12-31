@@ -1,6 +1,7 @@
 import { SERVICES } from "@/content/services";
 import { DISTRICTS, TOWN_LIST } from "@/content/places/parse";
 import { MEERUT } from "@/content/places/towns";
+import { FAQS } from "@/content/internship";
 import { getPosts } from "./posts";
 import { getSettings, prettyPhone } from "./settings";
 import { abs } from "./site";
@@ -28,6 +29,11 @@ export async function llms(full: boolean) {
     "",
     "## Services",
     ...SERVICES.flatMap((x) => full ? [`### ${x.name}`, abs(`/services/${x.slug}`), "", x.lede, "", ...x.helps.map((h) => `- ${h.t}: ${h.d}`), "", x.meerut, "", ...x.faqs.map((f) => `**${f.q}** ${f.a}`), ""] : [`- [${x.name}](${abs(`/services/${x.slug}`)}): ${x.description}`]),
+    "",
+    "## Psychology internship",
+    `- [Internship in Meerut](${abs("/internship")}): for students of psychology and related subjects, under Surbhi Manocha's guidance, with a certificate of internship. Interview by phone or in person. Apply: ${abs("/internship/apply")}`,
+    `- [For students across Uttar Pradesh](${abs("/internship/uttar-pradesh")})`,
+    ...(full ? FAQS.map((f) => `**${f.q}** ${f.a}`) : []),
     "",
     "## Main pages",
     `- [About](${abs("/about")}): training and approach`,

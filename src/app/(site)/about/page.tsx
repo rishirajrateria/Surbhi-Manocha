@@ -37,7 +37,7 @@ export default async function About() {
           <h2>Her work</h2>
           <div className="prose-lines">
             <p>Surbhi holds a Master&apos;s in Applied Psychology (Clinical) from the University of Delhi. She then specialised in child guidance and counselling at the National Institute of Public Cooperation and Child Development, under the Ministry of Women and Child Development.</p>
-            <p>She has spent more than six years in practice. In 2020, Delhi Police recognised her with a certificate of appreciation for counselling officers through COVID-19. She also runs workshops for schools and trains psychology students through clinical internships.</p>
+            <p>She has spent more than six years in practice. In 2020, Delhi Police recognised her with a certificate of appreciation for counselling officers through COVID-19. She also runs workshops for schools and trains psychology students through <Link href="/internship" className="link">clinical internships</Link>.</p>
             <p>Her approach is warm and practical. Sessions draw on talking therapy, and on play, art and activity for children. When medicine or another specialist is needed, she says so and refers.</p>
           </div>
         </div>

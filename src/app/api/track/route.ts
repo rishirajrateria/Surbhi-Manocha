@@ -3,7 +3,7 @@ import { db, hasDb } from "@/lib/db";
 import { channelOf } from "@/lib/channel";
 import { clip, ipOf } from "@/lib/request";
 
-const TYPES = new Set(["pageview", "call", "whatsapp", "copy_phone", "book_click", "email", "map", "social", "emergency"]);
+const TYPES = new Set(["pageview", "call", "whatsapp", "copy_phone", "book_click", "apply_click", "email", "map", "social", "emergency"]);
 const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|curl|python|monitor|gptbot|facebookexternalhit/i;
 const hits = new Map<string, { n: number; t: number }>();
 

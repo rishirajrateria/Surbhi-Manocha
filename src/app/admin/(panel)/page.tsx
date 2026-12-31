@@ -8,7 +8,7 @@ import { fmt } from "@/lib/time";
 import { DayBars, Filters } from "../ui";
 
 export const metadata = { title: "Dashboard" };
-const EVENT: Record<string, string> = { call: "Call", whatsapp: "WhatsApp", copy_phone: "Number copied", book_click: "Book a session", email: "Email", map: "Google Maps", social: "Social link", emergency: "Emergency number" };
+const EVENT: Record<string, string> = { call: "Call", whatsapp: "WhatsApp", copy_phone: "Number copied", book_click: "Book a session", apply_click: "Apply for internship", email: "Email", map: "Google Maps", social: "Social link", emergency: "Emergency number" };
 const n = (x: number) => x.toLocaleString("en-IN");
 
 function List({ title, rows, unit, empty }: { title: string; rows: { k: string; n: number }[]; unit: string; empty: string }) {
@@ -67,7 +67,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <div className="cols">
         <section className="card">
           <h2>Where visitors come from</h2>
-          {s.channels.length ? <table><thead><tr><th>Source</th><th className="n">Visitors</th><th className="n">Contact clicks</th><th className="n">Leads</th></tr></thead><tbody>{s.channels.map((c) => <tr key={c.channel}><td>{c.channel}</td><td className="n">{n(c.visitors)}</td><td className="n">{n(c.contacts)}</td><td className="n">{n(c.leads)}</td></tr>)}</tbody></table> : <p className="hint">No visits in these dates.</p>}
+          {s.channels.length ? <table><thead><tr><th>Source</th><th className="n">Visitors</th><th className="n">Contact clicks</th><th className="n">All leads</th></tr></thead><tbody>{s.channels.map((c) => <tr key={c.channel}><td>{c.channel}</td><td className="n">{n(c.visitors)}</td><td className="n">{n(c.contacts)}</td><td className="n">{n(c.leads)}</td></tr>)}</tbody></table> : <p className="hint">No visits in these dates.</p>}
         </section>
         <section className="card">
           <h2>Buttons clicked</h2>
@@ -76,7 +76,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       </div>
       <section className="card">
         <h2>Pages</h2>
-        {s.pages.length ? <div className="scroll"><table><thead><tr><th>Page</th><th className="n">Views</th><th className="n">Visitors</th><th className="n">Calls</th><th className="n">WhatsApp</th><th className="n">Copies</th><th className="n">Leads</th></tr></thead><tbody>{s.pages.map((p) => <tr key={p.path}><td className="path"><a className="link" href={p.path} target="_blank">{p.path}</a></td><td className="n">{n(p.views)}</td><td className="n">{n(p.visitors)}</td><td className="n">{n(p.calls)}</td><td className="n">{n(p.wa)}</td><td className="n">{n(p.copies)}</td><td className="n">{n(p.leads)}</td></tr>)}</tbody></table></div> : <p className="hint">No page views in these dates.</p>}
+        {s.pages.length ? <div className="scroll"><table><thead><tr><th>Page</th><th className="n">Views</th><th className="n">Visitors</th><th className="n">Calls</th><th className="n">WhatsApp</th><th className="n">Copies</th><th className="n">All leads</th></tr></thead><tbody>{s.pages.map((p) => <tr key={p.path}><td className="path"><a className="link" href={p.path} target="_blank">{p.path}</a></td><td className="n">{n(p.views)}</td><td className="n">{n(p.visitors)}</td><td className="n">{n(p.calls)}</td><td className="n">{n(p.wa)}</td><td className="n">{n(p.copies)}</td><td className="n">{n(p.leads)}</td></tr>)}</tbody></table></div> : <p className="hint">No page views in these dates.</p>}
       </section>
       <div className="cols">
         <List title="First page of the visit" rows={s.landings} unit="Visits" empty="Nothing yet." />

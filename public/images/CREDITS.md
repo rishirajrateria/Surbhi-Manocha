@@ -1,6 +1,6 @@
 # Photographs
 
-practice/ holds the practice's own photographs, supplied by Surbhi Manocha. Only their lighting and crop were adjusted.
+practice/ holds the practice's own photographs, supplied by Surbhi Manocha. Only their lighting and crop were adjusted. Handwritten names on certificates in intern-group.webp are blurred for privacy.
 
 The rest are stock pictures used as article covers.
 The drawings in scenes/ were made for this site by scripts/scenes.mjs.

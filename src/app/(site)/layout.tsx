@@ -50,6 +50,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <h2>More</h2>
               <ul>
                 <li><Link href="/book">Book a session</Link></li>
+                <li><Link href="/internship">Psychology internship</Link></li>
                 <li><Link href="/about">About</Link></li>
                 <li><Link href="/blog">Blog</Link></li>
                 <li><Link href="/news">News</Link></li>

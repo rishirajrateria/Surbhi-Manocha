@@ -15,7 +15,7 @@ export default async function Privacy() {
       <article className="article" style={{ marginInline: 0 }}>
         <h1>Privacy</h1>
         <h2>What you give us</h2>
-        <p>When you book or ask for a call back, we store your phone number, the service you chose, and your name, email, city or message if you add them. We use these only to contact you and arrange your session. Please do not write sensitive details in the form. Keep them for the session.</p>
+        <p>When you book or ask for a call back, we store your phone number, the service you chose, and your name, email, city or message if you add them. We use these only to contact you and arrange your session. If you apply for an internship, we also store your college, course and the dates you give. Please do not write sensitive details in the form. Keep them for the session.</p>
         <h2>What the site counts</h2>
         <p>We count page visits, which button was pressed, whether the phone number was copied, the type of device, the approximate city and the website you came from. This uses a random number stored in your browser. There are no advertising trackers, and we do not sell or share this information.</p>
         <h2>Who can see it</h2>

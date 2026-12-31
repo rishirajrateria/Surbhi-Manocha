@@ -33,12 +33,16 @@ export default async function Settings() {
           <div className="row">{[1, 2, 3, 4, 5, 6, 0].map((d) => <label key={d} className="check"><input type="checkbox" name="days" value={d} defaultChecked={s.days.includes(d)} />{DAYS[d]}</label>)}</div>
           <div className="grid">{t("open", "Opens", { type: "time" })}{t("close", "Closes", { type: "time" })}{t("breakStart", "Break starts", { type: "time" })}{t("breakEnd", "Break ends", { type: "time" })}</div>
           <div className="grid">{t("slotMinutes", "Session length (minutes)", { type: "number" })}{t("gapMinutes", "Gap between sessions (minutes)", { type: "number" })}{t("noticeHours", "Shortest notice (hours)", { type: "number" })}{t("daysAhead", "Bookable days ahead", { type: "number" })}</div>
+          <h2 id="interviews">Internship interviews</h2>
+          <div className="row">{[1, 2, 3, 4, 5, 6, 0].map((d) => <label key={d} className="check"><input type="checkbox" name="internDays" value={d} defaultChecked={s.internDays.includes(d)} />{DAYS[d]}</label>)}</div>
+          <div className="grid">{t("internOpen", "From", { type: "time" })}{t("internClose", "Until", { type: "time" })}{t("internMinutes", "Interview length (minutes)", { type: "number" })}</div>
+          <p className="hint">Sessions and interviews can never overlap: an interview booked in clinic hours takes that session time off the booking page. Untick every day to stop offering times. Applications still arrive, and you call them back.</p>
           <h2>Credentials</h2>
           {t("registration", "Registration", { hint: "For example an RCI number. It shows on the About page and in search data." })}
           <div className="f"><label htmlFor="achievements">Achievements</label><textarea id="achievements" name="achievements" rows={7} defaultValue={s.achievements} /><small>One per line: title, then a | sign, then a detail. These scroll across the home page.</small></div>
           <h2>Search engines</h2>
           <div className="f">
-            <span className="label">Service pages for far districts</span>
+            <span className="label">Service and internship pages for far districts</span>
             <label className="check"><input type="radio" name="indexScope" value="region" defaultChecked={s.indexScope === "region"} />Show Google the Meerut region first (recommended for a new site)</label>
             <label className="check"><input type="radio" name="indexScope" value="all" defaultChecked={s.indexScope === "all"} />Show Google every district</label>
             <small>All pages work for visitors either way. Switch to every district once Search Console shows the Meerut region pages are indexed. Asking for hundreds of pages on day one can make Google treat a new site as low quality.</small>
