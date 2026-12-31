@@ -45,7 +45,7 @@ export function Sentence({ services }: { services: Record<string, string> }) {
           <h3>{services[slug]}</h3>
           <div className="btns">
             <Link href={`/book?service=${slug}`} className="btn">Book a session</Link>
-            <Link href={`/services/${slug}`} className="btn ghost">Read more</Link>
+            <Link href={`/services/${slug}`} className="btn ghost">Read more<span className="sr"> about {services[slug]}</span></Link>
           </div>
         </div>
       </div>

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Actions, Banner, Crumbs, Faq, JsonLd, serviceImage } from "@/components/ui";
+import { CONCERNS } from "@/content/concerns";
 import { SERVICES, serviceBySlug } from "@/content/services";
 import { DISTRICTS } from "@/content/places/parse";
 import { clinicSchema, faqSchema, meta, serviceSchema } from "@/lib/seo";
@@ -23,6 +24,7 @@ export default async function ServicePage({ params }: P) {
   if (!x) notFound();
   const s = await getSettings();
   const path = `/services/${x.slug}`;
+  const concerns = CONCERNS.filter((c) => c.service === x.slug);
   return (
     <>
       <JsonLd data={[serviceSchema(x, path, x.description), clinicSchema(s), faqSchema(x.faqs)]} />
@@ -42,6 +44,7 @@ export default async function ServicePage({ params }: P) {
         <div className="wrap">
           <div className="head"><h2>What we can work on</h2></div>
           <dl className="helps">{x.helps.map((h) => <div key={h.t}><dt>{h.t}</dt><dd>{h.d}</dd></div>)}</dl>
+          {concerns.length > 0 && <ul className="chips" style={{ marginTop: 40 }}>{concerns.map((c) => <li key={c.slug}><Link href={`/concerns/${c.slug}`}>{c.name}: signs and what helps</Link></li>)}</ul>}
         </div>
       </section>
       <section className="section">

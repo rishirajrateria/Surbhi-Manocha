@@ -28,12 +28,12 @@ export function Crumbs({ items }: { items: [string, string][] }) {
   );
 }
 
-export function Actions({ s, about = "", service = "", light = false, intern = false }: { s: Settings; about?: string; service?: string; light?: boolean; intern?: boolean }) {
+export function Actions({ s, about = "", service = "", light = false, intern = false, hindi = false }: { s: Settings; about?: string; service?: string; light?: boolean; intern?: boolean; hindi?: boolean }) {
   return (
     <div className="btns">
-      <Link href={intern ? "/internship/apply" : service ? `/book?service=${service}` : "/book"} className={`btn${light ? " light" : ""}`}>{intern ? "Apply for the internship" : "Book a session"}</Link>
-      <a href={waLink(s, about)} className="btn wa" target="_blank" rel="noopener"><WhatsApp />WhatsApp</a>
-      <a href={`tel:${s.phone}`} className="btn ghost"><Phone />Call now</a>
+      <Link href={intern ? "/internship/apply" : service ? `/book?service=${service}` : "/book"} className={`btn${light ? " light" : ""}`}>{intern ? "Apply for the internship" : hindi ? "समय चुनें" : "Book a session"}</Link>
+      <a href={waLink(s, about)} className="btn wa" target="_blank" rel="noopener"><WhatsApp />{hindi ? "व्हाट्सऐप" : "WhatsApp"}</a>
+      <a href={`tel:${s.phone}`} className="btn ghost"><Phone />{hindi ? "कॉल करें" : "Call now"}</a>
     </div>
   );
 }
@@ -114,7 +114,7 @@ export async function Banner({ home = false, hindi = false, intern = false, titl
         <div>
           <h2>{title}</h2>
           <p>{text ?? "Call, send a WhatsApp message, or leave your number and we will call you. No referral needed."}</p>
-          <Actions s={s} about={about} service={service} intern={intern} light />
+          <Actions s={s} about={about} service={service} intern={intern} hindi={hindi} light />
           <p style={{ marginBottom: 0 }}><CopyPhone number={s.phone}>{prettyPhone(s.phone)}</CopyPhone></p>
         </div>
         <QuickForm services={intern ? [] : SERVICES.map((x) => [x.slug, x.name])} service={intern ? INTERNSHIP : service} city={city} />

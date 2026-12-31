@@ -24,7 +24,7 @@ export function People({ interns = false }: { interns?: boolean }) {
   }, []);
   const list = (copy = false) => (
     <ul aria-hidden={copy || undefined}>
-      {photos.map(([f, alt]) => <li key={f}><Image src={`/images/practice/${interns ? "interns" : "people"}/${f}.webp`} alt={copy ? "" : alt} width={540} height={405} unoptimized loading={near ? "eager" : "lazy"} /></li>)}
+      {photos.map(([f, alt]) => <li key={f}><Image src={`/images/practice/${interns ? "interns" : "people"}/${f}.webp`} alt={copy ? "" : alt} width={540} height={405} sizes="(max-width: 860px) 190px, 270px" loading={near ? "eager" : "lazy"} /></li>)}
     </ul>
   );
   return <section ref={ref} className="people" aria-label={interns ? "Photographs of interns" : "Photographs from the practice"}><div className="people-track" style={{ animationDuration: `${photos.length * 5.8}s` }}>{list()}{list(true)}</div></section>;

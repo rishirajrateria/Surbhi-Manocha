@@ -5,6 +5,7 @@ import { Daylight } from "@/components/daylight";
 import { Liquid } from "@/components/liquid";
 import { Tracker } from "@/components/track";
 import { waLink } from "@/components/ui";
+import { CONCERNS } from "@/content/concerns";
 import { SERVICES } from "@/content/services";
 import { getSettings, prettyPhone } from "@/lib/settings";
 
@@ -40,6 +41,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <ul>{SERVICES.map((x) => <li key={x.slug}><Link href={`/services/${x.slug}`}>{x.tile}</Link></li>)}</ul>
             </div>
             <div>
+              <h2>Help with</h2>
+              <ul>{CONCERNS.map((x) => <li key={x.slug}><Link href={`/concerns/${x.slug}`}>{x.name}</Link></li>)}</ul>
+            </div>
+            <div>
               <h2>Areas</h2>
               <ul>
                 {near.map(([k, n]) => <li key={k}><Link href={`/uttar-pradesh/${k}`}>{n}</Link></li>)}
@@ -55,7 +60,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
                 <li><Link href="/blog">Blog</Link></li>
                 <li><Link href="/news">News</Link></li>
                 <li><Link href="/contact">Contact</Link></li>
-                <li><Link href="/hi" lang="hi">हिंदी में पढ़ें</Link></li>
+                <li><Link href="/hi" lang="hi" className="plain-hi">हिंदी में पढ़ें</Link></li>
                 <li><Link href="/privacy">Privacy</Link></li>
               </ul>
             </div>

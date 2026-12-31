@@ -8,6 +8,8 @@ export type SeedPost = {
   cover: string;
   cover_alt: string;
   date: string;
+  /** Articles written after launch. Each batch is added to a running site once. */
+  batch?: number;
   body: string;
 };
 
@@ -629,5 +631,242 @@ Sessions can be held at the Meerut clinic or online from any district in Uttar P
 If you would rather speak to a person, the call and WhatsApp buttons are on every page.
 
 [Choose a time](/book)`,
+  },
+  {
+    slug: "how-to-stop-a-panic-attack",
+    type: "blog",
+    batch: 2,
+    title: "How to get through a panic attack: the next ten minutes",
+    seo_title: "How to Stop a Panic Attack: What to Do in 10 Minutes",
+    description: "A plain, minute-by-minute guide to a panic attack, for the person having it and the person beside them, and the signs that mean you should call 112.",
+    tags: "Anxiety, Getting started",
+    cover: "clinic",
+    cover_alt: "A green armchair and a plant in the Meerut clinic",
+    date: "2026-12-31",
+    body: `If you are reading this during an attack: you are not alone in this, and it will pass. Put one hand on something solid. Read slowly.
+
+**First, safety.** Call **112** if there is crushing chest pain, pain spreading to the arm or jaw, fainting, blue lips, or if this has never happened before and you are unsure. Panic can copy a heart problem. A doctor should tell them apart, and not a web page.
+
+## Minutes 0 to 2: name it
+
+Say it, aloud if you can: "This is a panic attack. It feels dangerous. It will peak and come down."
+
+You are not trying to win an argument with fear. You are putting a label on the noise.
+
+## Minutes 2 to 5: slow the out-breath
+
+Panic makes people gulp air, and that causes the dizziness and tingling.
+
+1. Breathe in gently through the nose for a count of four.
+2. Breathe out through the mouth, as if cooling tea, for a count of six.
+3. Repeat ten times. If counting annoys you, only make the out-breath longer.
+
+Please do not breathe into a paper bag. It is old advice, and it can be unsafe.
+
+## Minutes 5 to 10: come back to the room
+
+Look for five things you can see, four you can touch, three you can hear. Press your heels into the floor. Hold a cold glass.
+
+Stay where you are if the place is safe. When you run out of the shop, your brain learns that the shop was the danger.
+
+## If you are the one helping
+
+| Say or do | Avoid |
+|---|---|
+| "I am here. I am not going anywhere." | "Calm down." |
+| Speak slowly and use few words | Five people giving advice at once |
+| Ask, "Shall I stay close or give you space?" | Fanning, slapping or splashing water |
+| Breathe slowly yourself | Taking over for them every time |
+
+## Afterwards
+
+You may feel tired, shaky or embarrassed. Drink some water and eat something. Write down the time, the place, and what you were thinking just before. Three or four such notes often show a pattern.
+
+## When to get help
+
+One attack is common and may never return. Get help if the attacks repeat, if you live in fear of the next one, or if you have begun to avoid places. [Therapy for panic attacks](/concerns/panic-attacks) works on that fear directly, and CBT has good evidence behind it.
+
+*For free support at any hour, in Hindi and other languages, call Tele MANAS on **14416**.*`,
+  },
+  {
+    slug: "how-to-help-someone-with-depression",
+    type: "blog",
+    batch: 2,
+    title: "How to help someone at home who has depression",
+    seo_title: "How to Help a Family Member With Depression at Home",
+    description: "What to say and what to stop saying when someone in your family is depressed, how to help them see a professional, and how to keep them safe.",
+    tags: "Depression, Family",
+    cover: "individual",
+    cover_alt: "Two green chairs facing each other in the Meerut clinic",
+    date: "2026-12-31",
+    body: `You have noticed that your brother no longer laughs at anything. Your mother says he needs a job, a wife or a trip to the temple. You suspect it is something else. Here is how to be useful.
+
+## First, say what you see
+
+Choose a quiet moment. A drive or a walk is easier than sitting face to face.
+
+> "You have not been yourself since Diwali. You are hardly eating. I am worried about you, and I would like to understand."
+
+Describe what you saw. Do not diagnose. Then stop talking, even if the silence is long.
+
+## Replace these sentences
+
+| Instead of | Try |
+|---|---|
+| "Think positive." | "That sounds exhausting." |
+| "Others have it much worse." | "It is hard, and I believe you." |
+| "What do you even have to be sad about?" | "You do not need a reason." |
+| "Just get up and do something." | "I am going for a short walk. Will you come for five minutes?" |
+| "What will people say?" | "This stays between us." |
+
+## Do small things, without being asked
+
+"Tell me if you need anything" gives a tired person one more task. Do something specific: sit with them while they eat, pay the electricity bill, take the children out on Sunday morning. Keep inviting them, and let them refuse.
+
+## Help them reach a professional
+
+- Offer to find the number, make the call and wait outside.
+- Suggest one conversation, and not "treatment".
+- Offer choice: a man or a woman, clinic or [online](/blog/online-counselling-in-uttar-pradesh).
+- If they refuse, ask again in a week. Do not trick them into going.
+
+A [psychologist](/concerns/depression) offers talking therapy. A psychiatrist can prescribe medicine. Many people need both for a while. If medicine has been started, please do not stop it on the advice of a relative.
+
+## Ask about suicide, directly
+
+Asking does not put the idea into someone's head. Say: "Sometimes when people feel this low, they think about ending their life. Are you having thoughts like that?"
+
+If the answer is yes:
+
+1. Stay with them. Do not promise to keep it secret.
+2. Move medicines, pesticides, ropes and blades out of reach.
+3. Call **Tele MANAS on 14416**, or **112** if the danger is immediate, or go to a hospital emergency.
+
+## Look after yourself
+
+You can support a person. You cannot be their only treatment. Share the load with one more family member, keep sleeping, and [talk to someone](/services/family-counselling) yourself if it is becoming too much.
+
+Recovery is rarely a straight line. A bad day after two good weeks is a bad day. It is not a failure.`,
+  },
+  {
+    slug: "what-does-an-iq-score-mean",
+    type: "blog",
+    batch: 2,
+    title: "What does an IQ score really mean?",
+    seo_title: "What Does an IQ Score Mean? A Simple Guide for Parents",
+    description: "What 85, 100 or 130 means on an IQ test, why online tests mislead, what a score cannot tell you, and how to talk to your child about the result.",
+    tags: "Assessment, Children",
+    cover: "iq",
+    cover_alt: "Spectacles resting on printed test papers",
+    date: "2026-12-31",
+    body: `A mother once summed up the confusion well: "It says 104. Is that out of 200?" It is a fair question. No, it is not.
+
+## The short answer
+
+An IQ score compares a person with others of the **same age**. On most modern tests the average is set at 100. About two out of three people score between 85 and 115. So 104 is right in the middle.
+
+| Score (approximate) | Usual description | About how many people |
+|---|---|---|
+| 130 and above | Very high | 2 in 100 |
+| 116 to 129 | Above average | 14 in 100 |
+| 85 to 115 | Average range | 68 in 100 |
+| 70 to 84 | Below average | 14 in 100 |
+| Below 70 | Needs a fuller assessment | 2 in 100 |
+
+The exact labels differ from test to test. Your report should say which test was used.
+
+## A score is a range, not a point
+
+No test is perfectly exact. A good report gives a range, such as "between 99 and 109". Two children who score 104 and 108 have not really scored differently.
+
+## The pattern matters more than the total
+
+Most tests measure several abilities: reasoning with words, solving visual puzzles, holding things in memory, and working at speed. A child may be strong in the first two and slow in the last. The total hides this. The pattern explains why homework takes three hours.
+
+## What an IQ score cannot tell you
+
+- how hard your child works, or how kind they are
+- creativity, music, sport or leadership
+- whether they will clear JEE or NEET
+- whether they have ADHD or a learning disability, on its own
+
+A diagnosis of intellectual disability never rests on IQ alone. It also looks at everyday skills such as dressing, speaking and handling money.
+
+## Why free online tests mislead
+
+A proper test is given one to one, by a trained person, with standard instructions and fair comparison groups. Online quizzes have none of this, and many flatter you so that you share them.
+
+Sleep, fever, fear, hunger and an unfamiliar language can also pull a real score down. Tell the psychologist if it was a bad day.
+
+## Telling your child
+
+Avoid the number. Say what you learned: "Your mind is very good with pictures. It likes a little extra time with writing. So we are going to do things differently."
+
+## Should you get one done?
+
+It is worth it when there is a question to answer, such as falling marks despite effort, a school's request, or a child who is far ahead. If you only want to know the number, save the money. Read how [IQ testing in Meerut](/services/iq-testing) works, or see [assessment for learning disabilities](/concerns/learning-disability-assessment).`,
+  },
+  {
+    slug: "how-to-tell-your-family-you-want-counselling",
+    type: "blog",
+    batch: 2,
+    title: "How to tell your family you want to see a counsellor",
+    seo_title: "How to Tell Your Parents You Want Counselling",
+    description: "Words you can use with parents, a husband or in-laws, answers to 'log kya kahenge', and what to do if they still say no. For adults and students in UP.",
+    tags: "Getting started, Family",
+    cover: "teen",
+    cover_alt: "A young woman with a backpack, seen from behind",
+    date: "2026-12-31",
+    body: `For many people in Uttar Pradesh, the hardest part of counselling is not the counselling. It is the sentence that comes before it, at home.
+
+## Do you need to tell them?
+
+If you are 18 or older, no. You can book, pay and come on your own, and it stays confidential. Telling someone still helps many people, because hiding is tiring.
+
+If you are under 18, a parent or guardian needs to be involved. What you say in the session is still treated with care, and the counsellor will explain what is shared and what is not.
+
+## Pick one person and one moment
+
+Do not announce it at dinner. Choose the person most likely to listen. That may be an aunt, an elder cousin or a teacher. Ask for ten minutes when no one is rushing.
+
+## Start with something they can see
+
+Families understand sleep, food, marks and headaches sooner than they understand "mental health".
+
+> "I have not slept properly for a month and I cannot concentrate. I want to talk to someone who is trained in this. Will you come with me the first time?"
+
+An invitation is harder to refuse than a complaint.
+
+## Answers to what you may hear
+
+**"Are we not enough? Talk to us."**
+"You are my family, and I do talk to you. This is like seeing a teacher for maths. It is a skill."
+
+**"Log kya kahenge?"**
+"No one will know. It is by appointment, and it can be on video from my room."
+
+**"These things are for mad people."**
+"People go for exams, marriage, work and grief. I am going so that it does not become bigger."
+
+**"Pray, and it will pass."**
+"I will pray too. We also take medicine and pray when there is fever."
+
+**"It is a waste of money."**
+"Let me go once. Then we will decide together."
+
+## If they still say no
+
+- Call **Tele MANAS on 14416**. It is free and private, and open at all hours.
+- Students can ask whether the school or college has a counsellor.
+- Read about other [free and low-cost help in UP](/blog/free-low-cost-mental-health-help-uttar-pradesh).
+- Ask again. The first no is often fear.
+
+If you are not safe at home, that is a different matter. Call **112**, the women's helpline **181**, or Childline **1098**.
+
+## If someone has just told you
+
+Say thank you. They probably practised that sentence for weeks. Do not ask "Why did you not tell me before?" Ask "How can I help?"
+
+Then read [what happens in a first session](/blog/first-counselling-session-what-happens) together.`,
   },
 ];

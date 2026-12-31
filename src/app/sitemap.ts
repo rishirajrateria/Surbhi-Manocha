@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { CONCERNS, HINDI_CONCERNS } from "@/content/concerns";
 import { SERVICES } from "@/content/services";
 import { DISTRICTS, getDistrict, TOWN_LIST } from "@/content/places/parse";
 import { getPosts } from "@/lib/posts";
@@ -20,5 +21,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...DISTRICTS.filter((d) => isIndexed(d, s)).flatMap((d) => SERVICES.map((x) => `/services/${x.slug}/${d.slug}`)),
   ];
   const interns = ["/internship", "/internship/apply", "/internship/uttar-pradesh", ...DISTRICTS.filter((d) => isIndexed(d, s)).map((d) => `/internship/${d.slug}`), ...TOWN_LIST.filter((t) => t.district === "meerut" || isIndexed(getDistrict(t.district)!, s)).map((t) => `/internship/${t.slug}`)];
-  return [...interns.map((p) => ({ url: abs(p), lastModified: "2026-12-31" })), ...paths.map((p) => ({ url: abs(p), lastModified: CONTENT })), ...posts.map((p) => ({ url: abs(`/${p.type}/${p.slug}`), lastModified: p.updated_at }))];
+  const concerns = [...CONCERNS.map((c) => `/concerns/${c.slug}`), ...HINDI_CONCERNS.map((c) => `/hi/${c.slug}`)];
+  return [...[...concerns, ...interns].map((p) => ({ url: abs(p), lastModified: "2026-12-31" })), ...paths.map((p) => ({ url: abs(p), lastModified: CONTENT })), ...posts.map((p) => ({ url: abs(`/${p.type}/${p.slug}`), lastModified: p.updated_at }))];
 }

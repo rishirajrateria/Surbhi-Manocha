@@ -1,5 +1,5 @@
-@import "@fontsource-variable/anek-latin/standard.css";
-@import "@fontsource-variable/anek-devanagari/standard.css";
+@import "@fontsource-variable/anek-latin/wght.css";
+@import "@fontsource-variable/anek-devanagari/wght.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 
 :root {
@@ -360,11 +360,17 @@ img[src*="/scenes/"] { object-position: 50% 6% !important; }
 .footer h2 { font-size: 1.3rem; color: var(--ink); margin-bottom: 14px; letter-spacing: 0; }
 .footer ul { list-style: none; margin: 0; padding: 0; }
 .footer li { padding: 4px 0; line-height: 1.4; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+/* The phone's own Hindi font, so English pages do not download one for a single link */
+.ticks { margin: 0; padding: 0; list-style: none; }
+.ticks li { position: relative; padding: 14px 0 14px 34px; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.ticks li:last-child { border-bottom: 0; }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: 1.2em; width: 11px; height: 11px; border-radius: 50%; background: rgb(217 141 104 / .55); }
+.footer .plain-hi { font-family: system-ui, sans-serif; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 40px; }
 .footer .legal { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); font-size: .98rem; }
 .footer address { font-style: normal; }
-@media (max-width: 960px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .footer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .footer-grid { gap: 32px 20px; } }
 
 /* Motion: content is fully visible without it */
 @media (prefers-reduced-motion: no-preference) {

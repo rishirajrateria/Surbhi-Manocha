@@ -7,17 +7,17 @@ import type { NextConfig } from "next";
  */
 const OLD: [string, string][] = [
   ["my-story", "/about"], ["booking-counseling", "/book"], ["purpose-of-counseling", "/services"], ["provision-of-workshops", "/contact"], ["counselling-blog", "/blog"],
-  ["best-counselor-meerut", "/uttar-pradesh/meerut"], ["best-psychologist-meerut", "/"], ["best-child-psychologist-in-meerut", "/services/child-counselling"], ["clinical-psychology-internship-meerut", "/contact"],
-  ["best-psychologist-ghaziabad", "/uttar-pradesh/ghaziabad"], ["best-mental-health-therapist-ghaziabad", "/uttar-pradesh/ghaziabad"], ["best-counselor-ghaziabad", "/uttar-pradesh/ghaziabad"], ["child-counselor-in-ghaziabad", "/services/child-counselling/ghaziabad"], ["clinical-psychology-internship-ghaziabad", "/contact"],
+  ["best-counselor-meerut", "/uttar-pradesh/meerut"], ["best-psychologist-meerut", "/"], ["best-child-psychologist-in-meerut", "/services/child-counselling"], ["clinical-psychology-internship-meerut", "/internship"],
+  ["best-psychologist-ghaziabad", "/uttar-pradesh/ghaziabad"], ["best-mental-health-therapist-ghaziabad", "/uttar-pradesh/ghaziabad"], ["best-counselor-ghaziabad", "/uttar-pradesh/ghaziabad"], ["child-counselor-in-ghaziabad", "/services/child-counselling/ghaziabad"], ["clinical-psychology-internship-ghaziabad", "/internship/ghaziabad"],
   ["best-psychologist-noida", "/uttar-pradesh/noida"], ["best-mental-health-therapist-noida", "/uttar-pradesh/noida"], ["best-counselor-muzzaffarnagar", "/uttar-pradesh/muzaffarnagar"], ["counselor-in-shamli", "/uttar-pradesh/shamli"],
-  ["from-student-stress-to-success-the-role-of-counseling-in-student-mental-health", "/blog/board-exam-stress-meerut-parents-guide"], ["role-of-the-psychologist-in-treating-anxiety-and-depression", "/services/individual-counselling"], ["the-impact-of-workplace-stress-on-mental-health-how-to-cope-and-thrive", "/services/individual-counselling"],
-  ["best-counselor-dehradun", "/"], ["best-psychologist-dehradun", "/"], ["counselor-in-gwalior", "/"], ["child-counselor-in-vijayawada", "/"], ["clinical-psychology-internship-new-delhi", "/contact"], ["best-mental-health-therapist-new-delhi", "/"], ["therapists-in-new-delhi", "/"],
+  ["from-student-stress-to-success-the-role-of-counseling-in-student-mental-health", "/blog/board-exam-stress-meerut-parents-guide"], ["role-of-the-psychologist-in-treating-anxiety-and-depression", "/concerns/depression"], ["the-impact-of-workplace-stress-on-mental-health-how-to-cope-and-thrive", "/concerns/stress-and-burnout"],
+  ["best-counselor-dehradun", "/"], ["best-psychologist-dehradun", "/"], ["counselor-in-gwalior", "/"], ["child-counselor-in-vijayawada", "/"], ["clinical-psychology-internship-new-delhi", "/internship"], ["best-mental-health-therapist-new-delhi", "/"], ["therapists-in-new-delhi", "/"],
 ];
 
 const config: NextConfig = {
   poweredByHeader: false,
   images: { formats: ["image/avif", "image/webp"], localPatterns: [{ pathname: "/images/**" }, { pathname: "/media/**" }] },
-  redirects: async () => [...OLD.map(([from, destination]) => ({ source: `/${from}`, destination, permanent: true })), { source: "/category/:path*", destination: "/blog", permanent: true }],
+  redirects: async () => [{ source: "/concerns", destination: "/services#concerns", permanent: true }, ...OLD.map(([from, destination]) => ({ source: `/${from}`, destination, permanent: true })), { source: "/category/:path*", destination: "/blog", permanent: true }],
   headers: async () => [
     {
       source: "/:path*",

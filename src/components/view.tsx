@@ -92,7 +92,7 @@ export function Archway({ photo }: { photo: string }) {
         <path d={arch(43, -24, 554, 706)} fill="none" stroke="#d98d68" strokeOpacity=".55" strokeWidth="1.6" />
         <path d={`${arch(62, -4, 516, 682)}Z`} fill="#fffaf3" />
       </svg>
-      <div className="arch">{photo ? <Image src={photo} alt="Surbhi Manocha, psychologist in Meerut" fill priority sizes="(max-width: 860px) 80vw, 480px" /> : <Landscape />}</div>
+      <div className="arch">{photo ? <Image src={photo} alt="Surbhi Manocha, psychologist in Meerut" fill priority fetchPriority="high" sizes="(max-width: 860px) 50vw, 480px" /> : <Landscape />}</div>
       <svg className="frame" viewBox="0 0 640 760" aria-hidden="true">
         <path d={arch(85, 18, 470, 646)} fill="none" stroke="#7a5a44" strokeOpacity=".22" strokeWidth="5" />
         <path d="M40 664H600V686H40Z" fill="#fffaf3" /><path d="M40 686H600V693H40Z" fill="#c9a78d" fillOpacity=".55" />

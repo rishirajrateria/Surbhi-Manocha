@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CopyPhone } from "@/components/client";
 import { Phone, WhatsApp } from "@/components/icons";
 import { Banner, Faq, JsonLd, waLink } from "@/components/ui";
+import { HINDI_CONCERNS } from "@/content/concerns";
 import { clinicSchema, faqSchema, meta } from "@/lib/seo";
 import { getSettings, prettyPhone } from "@/lib/settings";
 
@@ -54,6 +55,12 @@ export default async function Hindi() {
         <div className="wrap">
           <div className="head"><h2 style={{ lineHeight: 1.35 }}>हम किन बातों में मदद करते हैं</h2></div>
           <dl className="helps">{SERVICES.map(([k, t, d]) => <div key={k}><dt><Link className="link" href={`/services/${k}`}>{t}</Link></dt><dd>{d}</dd></div>)}</dl>
+        </div>
+      </section>
+      <section className="section tight">
+        <div className="wrap two">
+          <h2 style={{ lineHeight: 1.35 }}>हिंदी में पढ़ें</h2>
+          <ul className="chips">{HINDI_CONCERNS.map((c) => <li key={c.slug}><Link href={`/hi/${c.slug}`}>{c.title}</Link></li>)}</ul>
         </div>
       </section>
       <section className="section">

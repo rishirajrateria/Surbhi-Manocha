@@ -105,4 +105,20 @@ export const internSchema = (path: string, description: string) => ({
   provider: { "@id": clinicId },
   educationalCredentialAwarded: "Certificate of Internship",
 });
+/** A page about a condition: what it is about, who published it, and the service that helps. */
+export const concernSchema = (o: { path: string; title: string; description: string; about: string; service: Service; lang?: string; sources?: [string, string][] }) => ({
+  "@type": "MedicalWebPage",
+  "@id": abs(`${o.path}#page`),
+  url: abs(o.path),
+  name: o.title,
+  description: o.description,
+  inLanguage: o.lang ?? "en-IN",
+  about: { "@type": "MedicalCondition", name: o.about },
+  audience: { "@type": "PeopleAudience", audienceType: "Patients and families", geographicArea: UP },
+  author: { "@id": personId },
+  publisher: { "@id": clinicId },
+  isPartOf: { "@id": siteId },
+  mentions: { "@type": "Service", name: o.service.name, url: abs(`/services/${o.service.slug}`), provider: { "@id": clinicId } },
+  citation: o.sources?.map(([name, url]) => ({ "@type": "CreativeWork", name, url })),
+});
 export const ids = { clinicId, personId, siteId };

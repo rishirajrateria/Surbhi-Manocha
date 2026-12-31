@@ -1,3 +1,4 @@
+import { CONCERNS, HINDI_CONCERNS } from "@/content/concerns";
 import { SERVICES } from "@/content/services";
 import { DISTRICTS, TOWN_LIST } from "@/content/places/parse";
 import { MEERUT } from "@/content/places/towns";
@@ -29,6 +30,12 @@ export async function llms(full: boolean) {
     "",
     "## Services",
     ...SERVICES.flatMap((x) => full ? [`### ${x.name}`, abs(`/services/${x.slug}`), "", x.lede, "", ...x.helps.map((h) => `- ${h.t}: ${h.d}`), "", x.meerut, "", ...x.faqs.map((f) => `**${f.q}** ${f.a}`), ""] : [`- [${x.name}](${abs(`/services/${x.slug}`)}): ${x.description}`]),
+    "",
+    "## Help with specific concerns",
+    ...CONCERNS.flatMap((c) => full ? [`### ${c.title}`, abs(`/concerns/${c.slug}`), "", c.answer, "", `${c.signsTitle}:`, ...c.signs.map((x) => `- ${x}`), "", ...c.help, "", c.doctor, "", ...c.faqs.map((f) => `**${f.q}** ${f.a}`), ""] : [`- [${c.title}](${abs(`/concerns/${c.slug}`)}): ${c.answer.split(". ").slice(0, 1)[0].replace(/\.$/, "")}.`]),
+    "",
+    "## In Hindi",
+    ...HINDI_CONCERNS.map((c) => `- [${c.title}](${abs(`/hi/${c.slug}`)}): ${c.description}`),
     "",
     "## Psychology internship",
     `- [Internship in Meerut](${abs("/internship")}): for students of psychology and related subjects, under Surbhi Manocha's guidance, with a certificate of internship. Interview by phone or in person. Apply: ${abs("/internship/apply")}`,
