@@ -28,10 +28,6 @@ const FAQS = [
 
 export default async function Home() {
   const s = await getSettings();
-  const wins = s.achievements.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]);
-  const list = (hidden = false) => (
-    <ul aria-hidden={hidden || undefined}>{wins.map(([t, d]) => <li key={t}><strong>{t}</strong><span>{d}</span></li>)}</ul>
-  );
   return (
     <>
       <JsonLd data={[siteSchema(), clinicSchema(s), personSchema(s), faqSchema(FAQS)]} />
@@ -42,10 +38,6 @@ export default async function Home() {
           <Actions s={s} />
         </div>
         <Archway photo={s.heroImage} />
-      </section>
-
-      <section className="marquee" aria-label="Qualifications and recognition" style={{ "--dur": `${wins.length * 11}s` } as React.CSSProperties}>
-        <div className="marquee-track">{list()}{list(true)}</div>
       </section>
 
       <People />

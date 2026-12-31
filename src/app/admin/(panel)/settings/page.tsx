@@ -39,7 +39,7 @@ export default async function Settings() {
           <p className="hint">Sessions and interviews can never overlap: an interview booked in clinic hours takes that session time off the booking page. Untick every day to stop offering times. Applications still arrive, and you call them back.</p>
           <h2>Credentials</h2>
           {t("registration", "Registration", { hint: "For example an RCI number. It shows on the About page and in search data." })}
-          <div className="f"><label htmlFor="achievements">Achievements</label><textarea id="achievements" name="achievements" rows={7} defaultValue={s.achievements} /><small>One per line: title, then a | sign, then a detail. These scroll across the home page.</small></div>
+          <div className="f"><label htmlFor="achievements">Achievements</label><textarea id="achievements" name="achievements" rows={7} defaultValue={s.achievements} /><small>One per line: title, then a | sign, then a detail. The first four show in the slim bar on every page except home, and all of them on the About page.</small></div>
           <h2>Search engines</h2>
           <div className="f">
             <span className="label">Service and internship pages for far districts</span>
