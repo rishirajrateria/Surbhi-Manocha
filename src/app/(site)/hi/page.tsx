@@ -68,7 +68,7 @@ export default async function Hindi() {
         </div>
       </section>
       <section className="section tint"><div className="wrap"><Faq items={FAQS} title="अक्सर पूछे जाने वाले सवाल" /></div></section>
-      <Banner title="एक फ़ोन से शुरुआत कीजिए।" text="कॉल कीजिए, व्हाट्सऐप भेजिए, या अपना नंबर छोड़ दीजिए। हम आपको फ़ोन करेंगे।" />
+      <Banner hindi title="एक फ़ोन से शुरुआत कीजिए।" text="कॉल कीजिए, व्हाट्सऐप भेजिए, या अपना नंबर छोड़ दीजिए। हम आपको फ़ोन करेंगे।" />
     </div>
   );
 }

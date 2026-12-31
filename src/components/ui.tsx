@@ -80,11 +80,34 @@ export function PostCards({ posts }: { posts: Post[] }) {
   );
 }
 
-/** The closing call to action that ends every public page. */
-export async function Banner({ full = false, title = "You can start with one call.", text, service = "", city = "" }: { full?: boolean; title?: string; text?: string; service?: string; city?: string }) {
+const HINDI: [string, string][] = [
+  ["एप्लाइड साइकोलॉजी (क्लिनिकल) में एम.ए.", "दिल्ली विश्वविद्यालय"],
+  ["बाल मार्गदर्शन और काउंसलिंग में एडवांस्ड डिप्लोमा", "एनआईपीसीसीडी, महिला एवं बाल विकास मंत्रालय"],
+  ["प्रशंसा पत्र, 2020", "दिल्ली पुलिस, कोविड-19 के दौरान काउंसलिंग के लिए"],
+  ["6+ साल का अनुभव", "बच्चे, किशोर, बड़े, दंपती और परिवार"],
+];
+/** Who you will be talking to: a slim bar with Surbhi's face and her first four achievements from Settings. */
+export async function Credentials({ hindi = false }: { hindi?: boolean }) {
+  const s = await getSettings();
+  const wins = hindi ? HINDI : s.achievements.split("\n").map((l) => l.split("|").map((x) => x.trim())).filter((x) => x[0]).slice(0, 4);
+  return (
+    <section className="wrap cred" aria-label={hindi ? "सुरभि मनोचा की योग्यता" : "Surbhi Manocha's qualifications"} data-zone="credentials">
+      <Link href="/about" className="cred-who">
+        <Image src="/images/practice/surbhi-portrait.webp" alt="Surbhi Manocha" width={480} height={558} sizes="110px" />
+        <span><strong>{hindi ? "सुरभि मनोचा" : "Surbhi Manocha"}</strong>{hindi ? "मनोवैज्ञानिक, मेरठ" : "Psychologist in Meerut"}</span>
+      </Link>
+      <ul>{wins.map(([t, d]) => <li key={t}><strong>{t}</strong>{d}</li>)}</ul>
+    </section>
+  );
+}
+
+/** The closing call to action that ends every public page. Everywhere but home, Surbhi's credentials come just before it. */
+export async function Banner({ full = false, hindi = false, title = "You can start with one call.", text, service = "", city = "" }: { full?: boolean; hindi?: boolean; title?: string; text?: string; service?: string; city?: string }) {
   const s = await getSettings();
   const about = SERVICES.find((x) => x.slug === service)?.name ?? "";
   return (
+    <>
+    {!full && <Credentials hindi={hindi} />}
     <section className={`banner${full ? " full" : ""}`} data-zone="closing banner">
       {full && <Image src={s.clinicImage} alt="Surbhi Manocha's counselling clinic in Meerut" fill sizes="100vw" />}
       <div className="wrap banner-grid">
@@ -97,5 +120,6 @@ export async function Banner({ full = false, title = "You can start with one cal
         <QuickForm services={SERVICES.map((x) => [x.slug, x.name])} service={service} city={city} />
       </div>
     </section>
+    </>
   );
 }
