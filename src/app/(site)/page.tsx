@@ -1,7 +1,6 @@
 import { People } from "@/components/people";
 import Link from "next/link";
 import { Actions, Banner, Credentials, Faq, JsonLd, Tiles } from "@/components/ui";
-import { Thread } from "@/components/thread";
 import { Archway } from "@/components/view";
 import { SERVICES } from "@/content/services";
 import { clinicSchema, faqSchema, meta, personSchema, siteSchema } from "@/lib/seo";
@@ -49,18 +48,6 @@ export default async function Home() {
       </section>
 
       <Credentials />
-
-      <section className="section tint deep">
-        <div className="wrap">
-          <h2>How it works</h2>
-          <Thread />
-          <ol className="path">
-            <li>Book a time, or leave your number and we will call.</li>
-            <li>Meet at the Meerut clinic, or online from home.</li>
-            <li>Leave with a clear idea of what comes next.</li>
-          </ol>
-        </div>
-      </section>
 
       <section className="section tint slim" data-zone="areas">
         <div className="wrap">

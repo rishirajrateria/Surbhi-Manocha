@@ -1,3 +1,4 @@
+import { Thread } from "@/components/thread";
 import { People } from "@/components/people";
 import { Actions, Banner, Crumbs, JsonLd } from "@/components/ui";
 import { CopyPhone } from "@/components/client";
@@ -39,6 +40,18 @@ export default async function Contact() {
           <iframe title="Map of the clinic in Meerut" src={`https://maps.google.com/maps?q=${q}&z=16&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" style={{ border: 0, width: "100%", minHeight: 360, borderRadius: "var(--r)", background: "var(--line)" }} />
         </div>
       </section>
+      <section className="section tint deep">
+        <div className="wrap">
+          <h2>How it works</h2>
+          <Thread />
+          <ol className="path">
+            <li>Book a time, or leave your number and we will call.</li>
+            <li>Meet at the Meerut clinic, or online from home.</li>
+            <li>Leave with a clear idea of what comes next.</li>
+          </ol>
+        </div>
+      </section>
+
       <Banner title="Prefer that we call you?" text="Leave your number. You need not say what it is about." />
     </>
   );
