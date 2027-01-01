@@ -1,3 +1,5 @@
+import { Sentence } from "@/components/sentence";
+import { SERVICES } from "@/content/services";
 import { People } from "@/components/people";
 import Image from "next/image";
 import Link from "next/link";
@@ -61,6 +63,9 @@ export default async function About() {
             <div><dt>Honest limits</dt><dd>If someone else can help you better, you will be told. See our <Link href="/services" className="link">services</Link>.</dd></div>
           </dl>
         </div>
+      </section>
+      <section className="section" data-zone="sentence">
+        <div className="wrap"><Sentence services={Object.fromEntries(SERVICES.map((x) => [x.slug, x.name]))} /></div>
       </section>
       <Banner />
     </>
